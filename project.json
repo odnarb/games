@@ -1,0 +1,5977 @@
+{
+  "targets": [
+    {
+      "isStage": true,
+      "name": "Stage",
+      "variables": {
+        "v_Level": [
+          "Level",
+          0
+        ],
+        "v_Score": [
+          "Score",
+          0
+        ],
+        "v_Lives": [
+          "Lives",
+          0
+        ],
+        "v_Bricks": [
+          "Bricks",
+          0
+        ],
+        "v_Status": [
+          "Status",
+          0
+        ],
+        "v_Ball_X": [
+          "Ball X",
+          0
+        ],
+        "v_Ball_Y": [
+          "Ball Y",
+          0
+        ],
+        "v_VX": [
+          "VX",
+          0
+        ],
+        "v_VY": [
+          "VY",
+          0
+        ],
+        "v_Speed": [
+          "Speed",
+          0
+        ],
+        "v_Paddle_X": [
+          "Paddle X",
+          0
+        ],
+        "v_Paddle_Width": [
+          "Paddle Width",
+          0
+        ],
+        "v_Rows": [
+          "Rows",
+          0
+        ],
+        "v_Armor": [
+          "Armor",
+          0
+        ],
+        "v_Hit": [
+          "Hit",
+          0
+        ],
+        "v_Max_Levels": [
+          "Max Levels",
+          8
+        ]
+      },
+      "lists": {},
+      "broadcasts": {
+        "msg_build": "build",
+        "msg_clear": "clear",
+        "msg_serve": "serve",
+        "msg_tick": "tick"
+      },
+      "blocks": {
+        "Stage_1": {
+          "opcode": "data_setvariableto",
+          "next": "Stage_2",
+          "parent": "Stage_62",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "8"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Max Levels",
+              "v_Max_Levels"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_2": {
+          "opcode": "data_setvariableto",
+          "next": "Stage_3",
+          "parent": "Stage_1",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Score",
+              "v_Score"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_3": {
+          "opcode": "data_setvariableto",
+          "next": "Stage_4",
+          "parent": "Stage_2",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "3"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Lives",
+              "v_Lives"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_4": {
+          "opcode": "data_setvariableto",
+          "next": "Stage_5",
+          "parent": "Stage_3",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Level",
+              "v_Level"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_5": {
+          "opcode": "data_setvariableto",
+          "next": "Stage_6",
+          "parent": "Stage_4",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "build"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Status",
+              "v_Status"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_6": {
+          "opcode": "event_broadcastandwait",
+          "next": "Stage_10",
+          "parent": "Stage_5",
+          "inputs": {
+            "BROADCAST_INPUT": [
+              1,
+              [
+                11,
+                "clear",
+                "msg_clear"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_7": {
+          "opcode": "operator_divide",
+          "next": null,
+          "parent": "Stage_8",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Level",
+                "v_Level"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "2"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_8": {
+          "opcode": "operator_mathop",
+          "next": null,
+          "parent": "Stage_9",
+          "inputs": {
+            "NUM": [
+              2,
+              "Stage_7"
+            ]
+          },
+          "fields": {
+            "OPERATOR": [
+              "floor",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_9": {
+          "opcode": "operator_add",
+          "next": null,
+          "parent": "Stage_10",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "3"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Stage_8"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_10": {
+          "opcode": "data_setvariableto",
+          "next": "Stage_15",
+          "parent": "Stage_6",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Stage_9"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Rows",
+              "v_Rows"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_11": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Stage_12",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Level",
+                "v_Level"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_12": {
+          "opcode": "operator_divide",
+          "next": null,
+          "parent": "Stage_13",
+          "inputs": {
+            "NUM1": [
+              2,
+              "Stage_11"
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "3"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_13": {
+          "opcode": "operator_mathop",
+          "next": null,
+          "parent": "Stage_14",
+          "inputs": {
+            "NUM": [
+              2,
+              "Stage_12"
+            ]
+          },
+          "fields": {
+            "OPERATOR": [
+              "floor",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_14": {
+          "opcode": "operator_add",
+          "next": null,
+          "parent": "Stage_15",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Stage_13"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_15": {
+          "opcode": "data_setvariableto",
+          "next": "Stage_19",
+          "parent": "Stage_10",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Stage_14"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Armor",
+              "v_Armor"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_16": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Stage_17",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Level",
+                "v_Level"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_17": {
+          "opcode": "operator_multiply",
+          "next": null,
+          "parent": "Stage_18",
+          "inputs": {
+            "NUM1": [
+              2,
+              "Stage_16"
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "0.55"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_18": {
+          "opcode": "operator_add",
+          "next": null,
+          "parent": "Stage_19",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "4"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Stage_17"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_19": {
+          "opcode": "data_setvariableto",
+          "next": "Stage_23",
+          "parent": "Stage_15",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Stage_18"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Speed",
+              "v_Speed"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_20": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Stage_21",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Level",
+                "v_Level"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_21": {
+          "opcode": "operator_multiply",
+          "next": null,
+          "parent": "Stage_22",
+          "inputs": {
+            "NUM1": [
+              2,
+              "Stage_20"
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "5"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_22": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Stage_23",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "100"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Stage_21"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_23": {
+          "opcode": "data_setvariableto",
+          "next": "Stage_24",
+          "parent": "Stage_19",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Stage_22"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Paddle Width",
+              "v_Paddle_Width"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_24": {
+          "opcode": "data_setvariableto",
+          "next": "Stage_25",
+          "parent": "Stage_23",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Bricks",
+              "v_Bricks"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_25": {
+          "opcode": "event_broadcastandwait",
+          "next": "Stage_26",
+          "parent": "Stage_24",
+          "inputs": {
+            "BROADCAST_INPUT": [
+              1,
+              [
+                11,
+                "build",
+                "msg_build"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_26": {
+          "opcode": "event_broadcastandwait",
+          "next": "Stage_61",
+          "parent": "Stage_25",
+          "inputs": {
+            "BROADCAST_INPUT": [
+              1,
+              [
+                11,
+                "serve",
+                "msg_serve"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_27": {
+          "opcode": "operator_equals",
+          "next": null,
+          "parent": "Stage_29",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Bricks",
+                "v_Bricks"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_28": {
+          "opcode": "operator_equals",
+          "next": null,
+          "parent": "Stage_29",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Status",
+                "v_Status"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "play"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_29": {
+          "opcode": "operator_and",
+          "next": null,
+          "parent": "Stage_60",
+          "inputs": {
+            "OPERAND1": [
+              2,
+              "Stage_27"
+            ],
+            "OPERAND2": [
+              2,
+              "Stage_28"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_30": {
+          "opcode": "operator_equals",
+          "next": null,
+          "parent": "Stage_59",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Level",
+                "v_Level"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              3,
+              [
+                12,
+                "Max Levels",
+                "v_Max_Levels"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_31": {
+          "opcode": "data_setvariableto",
+          "next": null,
+          "parent": "Stage_59",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "won"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Status",
+              "v_Status"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_32": {
+          "opcode": "data_changevariableby",
+          "next": "Stage_33",
+          "parent": "Stage_59",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Level",
+              "v_Level"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_33": {
+          "opcode": "data_changevariableby",
+          "next": "Stage_36",
+          "parent": "Stage_32",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "100"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Score",
+              "v_Score"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_34": {
+          "opcode": "operator_lt",
+          "next": null,
+          "parent": "Stage_36",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Lives",
+                "v_Lives"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "5"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_35": {
+          "opcode": "data_changevariableby",
+          "next": null,
+          "parent": "Stage_36",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Lives",
+              "v_Lives"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_36": {
+          "opcode": "control_if",
+          "next": "Stage_37",
+          "parent": "Stage_33",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Stage_34"
+            ],
+            "SUBSTACK": [
+              2,
+              "Stage_35"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_37": {
+          "opcode": "data_setvariableto",
+          "next": "Stage_38",
+          "parent": "Stage_36",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "build"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Status",
+              "v_Status"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_38": {
+          "opcode": "event_broadcastandwait",
+          "next": "Stage_42",
+          "parent": "Stage_37",
+          "inputs": {
+            "BROADCAST_INPUT": [
+              1,
+              [
+                11,
+                "clear",
+                "msg_clear"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_39": {
+          "opcode": "operator_divide",
+          "next": null,
+          "parent": "Stage_40",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Level",
+                "v_Level"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "2"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_40": {
+          "opcode": "operator_mathop",
+          "next": null,
+          "parent": "Stage_41",
+          "inputs": {
+            "NUM": [
+              2,
+              "Stage_39"
+            ]
+          },
+          "fields": {
+            "OPERATOR": [
+              "floor",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_41": {
+          "opcode": "operator_add",
+          "next": null,
+          "parent": "Stage_42",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "3"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Stage_40"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_42": {
+          "opcode": "data_setvariableto",
+          "next": "Stage_47",
+          "parent": "Stage_38",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Stage_41"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Rows",
+              "v_Rows"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_43": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Stage_44",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Level",
+                "v_Level"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_44": {
+          "opcode": "operator_divide",
+          "next": null,
+          "parent": "Stage_45",
+          "inputs": {
+            "NUM1": [
+              2,
+              "Stage_43"
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "3"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_45": {
+          "opcode": "operator_mathop",
+          "next": null,
+          "parent": "Stage_46",
+          "inputs": {
+            "NUM": [
+              2,
+              "Stage_44"
+            ]
+          },
+          "fields": {
+            "OPERATOR": [
+              "floor",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_46": {
+          "opcode": "operator_add",
+          "next": null,
+          "parent": "Stage_47",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Stage_45"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_47": {
+          "opcode": "data_setvariableto",
+          "next": "Stage_51",
+          "parent": "Stage_42",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Stage_46"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Armor",
+              "v_Armor"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_48": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Stage_49",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Level",
+                "v_Level"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_49": {
+          "opcode": "operator_multiply",
+          "next": null,
+          "parent": "Stage_50",
+          "inputs": {
+            "NUM1": [
+              2,
+              "Stage_48"
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "0.55"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_50": {
+          "opcode": "operator_add",
+          "next": null,
+          "parent": "Stage_51",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "4"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Stage_49"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_51": {
+          "opcode": "data_setvariableto",
+          "next": "Stage_55",
+          "parent": "Stage_47",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Stage_50"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Speed",
+              "v_Speed"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_52": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Stage_53",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Level",
+                "v_Level"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_53": {
+          "opcode": "operator_multiply",
+          "next": null,
+          "parent": "Stage_54",
+          "inputs": {
+            "NUM1": [
+              2,
+              "Stage_52"
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "5"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_54": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Stage_55",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "100"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Stage_53"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_55": {
+          "opcode": "data_setvariableto",
+          "next": "Stage_56",
+          "parent": "Stage_51",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Stage_54"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Paddle Width",
+              "v_Paddle_Width"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_56": {
+          "opcode": "data_setvariableto",
+          "next": "Stage_57",
+          "parent": "Stage_55",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Bricks",
+              "v_Bricks"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_57": {
+          "opcode": "event_broadcastandwait",
+          "next": "Stage_58",
+          "parent": "Stage_56",
+          "inputs": {
+            "BROADCAST_INPUT": [
+              1,
+              [
+                11,
+                "build",
+                "msg_build"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_58": {
+          "opcode": "event_broadcastandwait",
+          "next": null,
+          "parent": "Stage_57",
+          "inputs": {
+            "BROADCAST_INPUT": [
+              1,
+              [
+                11,
+                "serve",
+                "msg_serve"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_59": {
+          "opcode": "control_if_else",
+          "next": null,
+          "parent": "Stage_60",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Stage_30"
+            ],
+            "SUBSTACK": [
+              2,
+              "Stage_31"
+            ],
+            "SUBSTACK2": [
+              2,
+              "Stage_32"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_60": {
+          "opcode": "control_if",
+          "next": null,
+          "parent": "Stage_61",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Stage_29"
+            ],
+            "SUBSTACK": [
+              2,
+              "Stage_59"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_61": {
+          "opcode": "control_forever",
+          "next": null,
+          "parent": "Stage_26",
+          "inputs": {
+            "SUBSTACK": [
+              2,
+              "Stage_60"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Stage_62": {
+          "opcode": "event_whenflagclicked",
+          "next": "Stage_1",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 30,
+          "y": 30
+        }
+      },
+      "comments": {
+        "guide": {
+          "blockId": null,
+          "x": 650,
+          "y": 30,
+          "width": 350,
+          "height": 240,
+          "minimized": false,
+          "text": "NEON BREAKER \u2014 8 levels. Stage owns progression. Each cleared level grants 100 points and one life, capped at 5. Rows, armor, speed, and paddle width scale with Level. Max Levels is reset to 8 on the green flag. Broadcasts serialize collision checks, so a single substep damages at most one brick."
+        }
+      },
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "assetId": "ebea237380b625de97dd39de822cdb24",
+          "name": "arena",
+          "bitmapResolution": 1,
+          "md5ext": "ebea237380b625de97dd39de822cdb24.svg",
+          "dataFormat": "svg",
+          "rotationCenterX": 240,
+          "rotationCenterY": 180
+        }
+      ],
+      "sounds": [],
+      "volume": 100,
+      "layerOrder": 0,
+      "tempo": 60,
+      "videoTransparency": 50,
+      "videoState": "on",
+      "textToSpeechLanguage": null
+    },
+    {
+      "isStage": false,
+      "name": "Paddle",
+      "variables": {
+        "local_Paddle_Last mouse": [
+          "Last mouse",
+          0
+        ]
+      },
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {
+        "Paddle_1": {
+          "opcode": "motion_gotoxy",
+          "next": "Paddle_2",
+          "parent": "Paddle_43",
+          "inputs": {
+            "X": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ],
+            "Y": [
+              1,
+              [
+                10,
+                "-150"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_2": {
+          "opcode": "looks_show",
+          "next": "Paddle_4",
+          "parent": "Paddle_1",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_3": {
+          "opcode": "sensing_mousex",
+          "next": null,
+          "parent": "Paddle_4",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_4": {
+          "opcode": "data_setvariableto",
+          "next": "Paddle_42",
+          "parent": "Paddle_2",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Paddle_3"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Last mouse",
+              "local_Paddle_Last mouse"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_5": {
+          "opcode": "looks_setsizeto",
+          "next": "Paddle_19",
+          "parent": "Paddle_42",
+          "inputs": {
+            "SIZE": [
+              3,
+              [
+                12,
+                "Paddle Width",
+                "v_Paddle_Width"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_6": {
+          "opcode": "sensing_keyoptions",
+          "next": null,
+          "parent": "Paddle_7",
+          "inputs": {},
+          "fields": {
+            "KEY_OPTION": [
+              "left arrow",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "Paddle_7": {
+          "opcode": "sensing_keypressed",
+          "next": null,
+          "parent": "Paddle_19",
+          "inputs": {
+            "KEY_OPTION": [
+              2,
+              "Paddle_6"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_8": {
+          "opcode": "motion_changexby",
+          "next": null,
+          "parent": "Paddle_19",
+          "inputs": {
+            "DX": [
+              1,
+              [
+                10,
+                "-9"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_9": {
+          "opcode": "sensing_keyoptions",
+          "next": null,
+          "parent": "Paddle_10",
+          "inputs": {},
+          "fields": {
+            "KEY_OPTION": [
+              "right arrow",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "Paddle_10": {
+          "opcode": "sensing_keypressed",
+          "next": null,
+          "parent": "Paddle_18",
+          "inputs": {
+            "KEY_OPTION": [
+              2,
+              "Paddle_9"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_11": {
+          "opcode": "motion_changexby",
+          "next": null,
+          "parent": "Paddle_18",
+          "inputs": {
+            "DX": [
+              1,
+              [
+                10,
+                "9"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_12": {
+          "opcode": "sensing_mousex",
+          "next": null,
+          "parent": "Paddle_13",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_13": {
+          "opcode": "operator_equals",
+          "next": null,
+          "parent": "Paddle_14",
+          "inputs": {
+            "OPERAND1": [
+              2,
+              "Paddle_12"
+            ],
+            "OPERAND2": [
+              3,
+              [
+                12,
+                "Last mouse",
+                "local_Paddle_Last mouse"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_14": {
+          "opcode": "operator_not",
+          "next": null,
+          "parent": "Paddle_17",
+          "inputs": {
+            "OPERAND": [
+              2,
+              "Paddle_13"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_15": {
+          "opcode": "sensing_mousex",
+          "next": null,
+          "parent": "Paddle_16",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_16": {
+          "opcode": "motion_setx",
+          "next": null,
+          "parent": "Paddle_17",
+          "inputs": {
+            "X": [
+              2,
+              "Paddle_15"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_17": {
+          "opcode": "control_if",
+          "next": null,
+          "parent": "Paddle_18",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Paddle_14"
+            ],
+            "SUBSTACK": [
+              2,
+              "Paddle_16"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_18": {
+          "opcode": "control_if_else",
+          "next": null,
+          "parent": "Paddle_19",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Paddle_10"
+            ],
+            "SUBSTACK": [
+              2,
+              "Paddle_11"
+            ],
+            "SUBSTACK2": [
+              2,
+              "Paddle_17"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_19": {
+          "opcode": "control_if_else",
+          "next": "Paddle_21",
+          "parent": "Paddle_5",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Paddle_7"
+            ],
+            "SUBSTACK": [
+              2,
+              "Paddle_8"
+            ],
+            "SUBSTACK2": [
+              2,
+              "Paddle_18"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_20": {
+          "opcode": "sensing_mousex",
+          "next": null,
+          "parent": "Paddle_21",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_21": {
+          "opcode": "data_setvariableto",
+          "next": "Paddle_29",
+          "parent": "Paddle_19",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Paddle_20"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Last mouse",
+              "local_Paddle_Last mouse"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_22": {
+          "opcode": "motion_xposition",
+          "next": null,
+          "parent": "Paddle_25",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_23": {
+          "opcode": "operator_divide",
+          "next": null,
+          "parent": "Paddle_24",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Paddle Width",
+                "v_Paddle_Width"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "2"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_24": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Paddle_25",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "232"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Paddle_23"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_25": {
+          "opcode": "operator_gt",
+          "next": null,
+          "parent": "Paddle_29",
+          "inputs": {
+            "OPERAND1": [
+              2,
+              "Paddle_22"
+            ],
+            "OPERAND2": [
+              2,
+              "Paddle_24"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_26": {
+          "opcode": "operator_divide",
+          "next": null,
+          "parent": "Paddle_27",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Paddle Width",
+                "v_Paddle_Width"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "2"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_27": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Paddle_28",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "232"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Paddle_26"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_28": {
+          "opcode": "motion_setx",
+          "next": null,
+          "parent": "Paddle_29",
+          "inputs": {
+            "X": [
+              2,
+              "Paddle_27"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_29": {
+          "opcode": "control_if",
+          "next": "Paddle_39",
+          "parent": "Paddle_21",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Paddle_25"
+            ],
+            "SUBSTACK": [
+              2,
+              "Paddle_28"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_30": {
+          "opcode": "motion_xposition",
+          "next": null,
+          "parent": "Paddle_34",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_31": {
+          "opcode": "operator_divide",
+          "next": null,
+          "parent": "Paddle_32",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Paddle Width",
+                "v_Paddle_Width"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "2"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_32": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Paddle_33",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "232"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Paddle_31"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_33": {
+          "opcode": "operator_multiply",
+          "next": null,
+          "parent": "Paddle_34",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "-1"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Paddle_32"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_34": {
+          "opcode": "operator_lt",
+          "next": null,
+          "parent": "Paddle_39",
+          "inputs": {
+            "OPERAND1": [
+              2,
+              "Paddle_30"
+            ],
+            "OPERAND2": [
+              2,
+              "Paddle_33"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_35": {
+          "opcode": "operator_divide",
+          "next": null,
+          "parent": "Paddle_36",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Paddle Width",
+                "v_Paddle_Width"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "2"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_36": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Paddle_37",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "232"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Paddle_35"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_37": {
+          "opcode": "operator_multiply",
+          "next": null,
+          "parent": "Paddle_38",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "-1"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Paddle_36"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_38": {
+          "opcode": "motion_setx",
+          "next": null,
+          "parent": "Paddle_39",
+          "inputs": {
+            "X": [
+              2,
+              "Paddle_37"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_39": {
+          "opcode": "control_if",
+          "next": "Paddle_41",
+          "parent": "Paddle_29",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Paddle_34"
+            ],
+            "SUBSTACK": [
+              2,
+              "Paddle_38"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_40": {
+          "opcode": "motion_xposition",
+          "next": null,
+          "parent": "Paddle_41",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_41": {
+          "opcode": "data_setvariableto",
+          "next": null,
+          "parent": "Paddle_39",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Paddle_40"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Paddle X",
+              "v_Paddle_X"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_42": {
+          "opcode": "control_forever",
+          "next": null,
+          "parent": "Paddle_4",
+          "inputs": {
+            "SUBSTACK": [
+              2,
+              "Paddle_5"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Paddle_43": {
+          "opcode": "event_whenflagclicked",
+          "next": "Paddle_1",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 30,
+          "y": 30
+        }
+      },
+      "comments": {
+        "guide": {
+          "blockId": null,
+          "x": 650,
+          "y": 30,
+          "width": 350,
+          "height": 240,
+          "minimized": false,
+          "text": "Mouse movement updates the paddle only when the mouse moves, so arrow controls can be used without fighting a stationary cursor. Paddle Width is both its size percentage and its logical width (the artwork is 100px wide)."
+        }
+      },
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "assetId": "2b97dcf0e51c55be66702233d6f3ea29",
+          "name": "paddle",
+          "bitmapResolution": 1,
+          "md5ext": "2b97dcf0e51c55be66702233d6f3ea29.svg",
+          "dataFormat": "svg",
+          "rotationCenterX": 50,
+          "rotationCenterY": 8
+        }
+      ],
+      "sounds": [],
+      "volume": 100,
+      "layerOrder": 1,
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "size": 100,
+      "direction": 90,
+      "draggable": false,
+      "rotationStyle": "don't rotate"
+    },
+    {
+      "isStage": false,
+      "name": "Ball",
+      "variables": {},
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {
+        "Ball_1": {
+          "opcode": "data_setvariableto",
+          "next": "Ball_2",
+          "parent": "Ball_9",
+          "inputs": {
+            "VALUE": [
+              3,
+              [
+                12,
+                "Paddle X",
+                "v_Paddle_X"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Ball X",
+              "v_Ball_X"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_2": {
+          "opcode": "data_setvariableto",
+          "next": "Ball_4",
+          "parent": "Ball_1",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "-134"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Ball Y",
+              "v_Ball_Y"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_3": {
+          "opcode": "operator_multiply",
+          "next": null,
+          "parent": "Ball_4",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Speed",
+                "v_Speed"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "0.42"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_4": {
+          "opcode": "data_setvariableto",
+          "next": "Ball_5",
+          "parent": "Ball_2",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Ball_3"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "VX",
+              "v_VX"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_5": {
+          "opcode": "data_setvariableto",
+          "next": "Ball_6",
+          "parent": "Ball_4",
+          "inputs": {
+            "VALUE": [
+              3,
+              [
+                12,
+                "Speed",
+                "v_Speed"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "VY",
+              "v_VY"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_6": {
+          "opcode": "motion_gotoxy",
+          "next": "Ball_7",
+          "parent": "Ball_5",
+          "inputs": {
+            "X": [
+              3,
+              [
+                12,
+                "Ball X",
+                "v_Ball_X"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "Y": [
+              3,
+              [
+                12,
+                "Ball Y",
+                "v_Ball_Y"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_7": {
+          "opcode": "data_setvariableto",
+          "next": "Ball_8",
+          "parent": "Ball_6",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "serve"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Status",
+              "v_Status"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_8": {
+          "opcode": "looks_show",
+          "next": null,
+          "parent": "Ball_7",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_9": {
+          "opcode": "event_whenbroadcastreceived",
+          "next": "Ball_1",
+          "parent": null,
+          "inputs": {},
+          "fields": {
+            "BROADCAST_OPTION": [
+              "serve",
+              "msg_serve"
+            ]
+          },
+          "shadow": false,
+          "topLevel": true,
+          "x": 30,
+          "y": 700
+        },
+        "Ball_10": {
+          "opcode": "operator_divide",
+          "next": null,
+          "parent": "Ball_11",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "VX",
+                "v_VX"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "2"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_11": {
+          "opcode": "data_changevariableby",
+          "next": "Ball_13",
+          "parent": "Ball_77",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Ball_10"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Ball X",
+              "v_Ball_X"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_12": {
+          "opcode": "operator_divide",
+          "next": null,
+          "parent": "Ball_13",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "VY",
+                "v_VY"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "2"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_13": {
+          "opcode": "data_changevariableby",
+          "next": "Ball_19",
+          "parent": "Ball_11",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Ball_12"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Ball Y",
+              "v_Ball_Y"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_14": {
+          "opcode": "operator_gt",
+          "next": null,
+          "parent": "Ball_19",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Ball X",
+                "v_Ball_X"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "232"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_15": {
+          "opcode": "data_setvariableto",
+          "next": "Ball_18",
+          "parent": "Ball_19",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "232"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Ball X",
+              "v_Ball_X"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_16": {
+          "opcode": "operator_mathop",
+          "next": null,
+          "parent": "Ball_17",
+          "inputs": {
+            "NUM": [
+              3,
+              [
+                12,
+                "VX",
+                "v_VX"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "OPERATOR": [
+              "abs",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_17": {
+          "opcode": "operator_multiply",
+          "next": null,
+          "parent": "Ball_18",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "-1"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Ball_16"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_18": {
+          "opcode": "data_setvariableto",
+          "next": null,
+          "parent": "Ball_15",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Ball_17"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "VX",
+              "v_VX"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_19": {
+          "opcode": "control_if",
+          "next": "Ball_24",
+          "parent": "Ball_13",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Ball_14"
+            ],
+            "SUBSTACK": [
+              2,
+              "Ball_15"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_20": {
+          "opcode": "operator_lt",
+          "next": null,
+          "parent": "Ball_24",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Ball X",
+                "v_Ball_X"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "-232"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_21": {
+          "opcode": "data_setvariableto",
+          "next": "Ball_23",
+          "parent": "Ball_24",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "-232"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Ball X",
+              "v_Ball_X"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_22": {
+          "opcode": "operator_mathop",
+          "next": null,
+          "parent": "Ball_23",
+          "inputs": {
+            "NUM": [
+              3,
+              [
+                12,
+                "VX",
+                "v_VX"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "OPERATOR": [
+              "abs",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_23": {
+          "opcode": "data_setvariableto",
+          "next": null,
+          "parent": "Ball_21",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Ball_22"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "VX",
+              "v_VX"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_24": {
+          "opcode": "control_if",
+          "next": "Ball_30",
+          "parent": "Ball_19",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Ball_20"
+            ],
+            "SUBSTACK": [
+              2,
+              "Ball_21"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_25": {
+          "opcode": "operator_gt",
+          "next": null,
+          "parent": "Ball_30",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Ball Y",
+                "v_Ball_Y"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "127"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_26": {
+          "opcode": "data_setvariableto",
+          "next": "Ball_29",
+          "parent": "Ball_30",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "127"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Ball Y",
+              "v_Ball_Y"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_27": {
+          "opcode": "operator_mathop",
+          "next": null,
+          "parent": "Ball_28",
+          "inputs": {
+            "NUM": [
+              3,
+              [
+                12,
+                "VY",
+                "v_VY"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "OPERATOR": [
+              "abs",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_28": {
+          "opcode": "operator_multiply",
+          "next": null,
+          "parent": "Ball_29",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "-1"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Ball_27"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_29": {
+          "opcode": "data_setvariableto",
+          "next": null,
+          "parent": "Ball_26",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Ball_28"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "VY",
+              "v_VY"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_30": {
+          "opcode": "control_if",
+          "next": "Ball_54",
+          "parent": "Ball_24",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Ball_25"
+            ],
+            "SUBSTACK": [
+              2,
+              "Ball_26"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_31": {
+          "opcode": "operator_lt",
+          "next": null,
+          "parent": "Ball_41",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "VY",
+                "v_VY"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_32": {
+          "opcode": "operator_lt",
+          "next": null,
+          "parent": "Ball_40",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Ball Y",
+                "v_Ball_Y"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "-135"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_33": {
+          "opcode": "operator_gt",
+          "next": null,
+          "parent": "Ball_39",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Ball Y",
+                "v_Ball_Y"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "-160"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_34": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Ball_35",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Ball X",
+                "v_Ball_X"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              3,
+              [
+                12,
+                "Paddle X",
+                "v_Paddle_X"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_35": {
+          "opcode": "operator_mathop",
+          "next": null,
+          "parent": "Ball_38",
+          "inputs": {
+            "NUM": [
+              2,
+              "Ball_34"
+            ]
+          },
+          "fields": {
+            "OPERATOR": [
+              "abs",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_36": {
+          "opcode": "operator_divide",
+          "next": null,
+          "parent": "Ball_37",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Paddle Width",
+                "v_Paddle_Width"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "2"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_37": {
+          "opcode": "operator_add",
+          "next": null,
+          "parent": "Ball_38",
+          "inputs": {
+            "NUM1": [
+              2,
+              "Ball_36"
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "6"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_38": {
+          "opcode": "operator_lt",
+          "next": null,
+          "parent": "Ball_39",
+          "inputs": {
+            "OPERAND1": [
+              2,
+              "Ball_35"
+            ],
+            "OPERAND2": [
+              2,
+              "Ball_37"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_39": {
+          "opcode": "operator_and",
+          "next": null,
+          "parent": "Ball_40",
+          "inputs": {
+            "OPERAND1": [
+              2,
+              "Ball_33"
+            ],
+            "OPERAND2": [
+              2,
+              "Ball_38"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_40": {
+          "opcode": "operator_and",
+          "next": null,
+          "parent": "Ball_41",
+          "inputs": {
+            "OPERAND1": [
+              2,
+              "Ball_32"
+            ],
+            "OPERAND2": [
+              2,
+              "Ball_39"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_41": {
+          "opcode": "operator_and",
+          "next": null,
+          "parent": "Ball_54",
+          "inputs": {
+            "OPERAND1": [
+              2,
+              "Ball_31"
+            ],
+            "OPERAND2": [
+              2,
+              "Ball_40"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_42": {
+          "opcode": "data_setvariableto",
+          "next": "Ball_48",
+          "parent": "Ball_54",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "-135"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Ball Y",
+              "v_Ball_Y"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_43": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Ball_45",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Ball X",
+                "v_Ball_X"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              3,
+              [
+                12,
+                "Paddle X",
+                "v_Paddle_X"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_44": {
+          "opcode": "operator_divide",
+          "next": null,
+          "parent": "Ball_45",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Paddle Width",
+                "v_Paddle_Width"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "2"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_45": {
+          "opcode": "operator_divide",
+          "next": null,
+          "parent": "Ball_47",
+          "inputs": {
+            "NUM1": [
+              2,
+              "Ball_43"
+            ],
+            "NUM2": [
+              2,
+              "Ball_44"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_46": {
+          "opcode": "operator_multiply",
+          "next": null,
+          "parent": "Ball_47",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Speed",
+                "v_Speed"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "0.8"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_47": {
+          "opcode": "operator_multiply",
+          "next": null,
+          "parent": "Ball_48",
+          "inputs": {
+            "NUM1": [
+              2,
+              "Ball_45"
+            ],
+            "NUM2": [
+              2,
+              "Ball_46"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_48": {
+          "opcode": "data_setvariableto",
+          "next": "Ball_52",
+          "parent": "Ball_42",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Ball_47"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "VX",
+              "v_VX"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_49": {
+          "opcode": "operator_mathop",
+          "next": null,
+          "parent": "Ball_50",
+          "inputs": {
+            "NUM": [
+              3,
+              [
+                12,
+                "VX",
+                "v_VX"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "OPERATOR": [
+              "abs",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_50": {
+          "opcode": "operator_lt",
+          "next": null,
+          "parent": "Ball_52",
+          "inputs": {
+            "OPERAND1": [
+              2,
+              "Ball_49"
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "0.7"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_51": {
+          "opcode": "data_setvariableto",
+          "next": null,
+          "parent": "Ball_52",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "0.7"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "VX",
+              "v_VX"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_52": {
+          "opcode": "control_if",
+          "next": "Ball_53",
+          "parent": "Ball_48",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Ball_50"
+            ],
+            "SUBSTACK": [
+              2,
+              "Ball_51"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_53": {
+          "opcode": "data_setvariableto",
+          "next": null,
+          "parent": "Ball_52",
+          "inputs": {
+            "VALUE": [
+              3,
+              [
+                12,
+                "Speed",
+                "v_Speed"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "VY",
+              "v_VY"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_54": {
+          "opcode": "control_if",
+          "next": "Ball_55",
+          "parent": "Ball_30",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Ball_41"
+            ],
+            "SUBSTACK": [
+              2,
+              "Ball_42"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_55": {
+          "opcode": "data_setvariableto",
+          "next": "Ball_56",
+          "parent": "Ball_54",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Hit",
+              "v_Hit"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_56": {
+          "opcode": "event_broadcastandwait",
+          "next": "Ball_57",
+          "parent": "Ball_55",
+          "inputs": {
+            "BROADCAST_INPUT": [
+              1,
+              [
+                11,
+                "tick",
+                "msg_tick"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_57": {
+          "opcode": "motion_gotoxy",
+          "next": "Ball_65",
+          "parent": "Ball_56",
+          "inputs": {
+            "X": [
+              3,
+              [
+                12,
+                "Ball X",
+                "v_Ball_X"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "Y": [
+              3,
+              [
+                12,
+                "Ball Y",
+                "v_Ball_Y"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_58": {
+          "opcode": "operator_lt",
+          "next": null,
+          "parent": "Ball_65",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Ball Y",
+                "v_Ball_Y"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "-181"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_59": {
+          "opcode": "data_changevariableby",
+          "next": "Ball_64",
+          "parent": "Ball_65",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "-1"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Lives",
+              "v_Lives"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_60": {
+          "opcode": "operator_gt",
+          "next": null,
+          "parent": "Ball_64",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Lives",
+                "v_Lives"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_61": {
+          "opcode": "event_broadcastandwait",
+          "next": null,
+          "parent": "Ball_64",
+          "inputs": {
+            "BROADCAST_INPUT": [
+              1,
+              [
+                11,
+                "serve",
+                "msg_serve"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_62": {
+          "opcode": "data_setvariableto",
+          "next": "Ball_63",
+          "parent": "Ball_64",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "over"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Status",
+              "v_Status"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_63": {
+          "opcode": "looks_hide",
+          "next": null,
+          "parent": "Ball_62",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_64": {
+          "opcode": "control_if_else",
+          "next": null,
+          "parent": "Ball_59",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Ball_60"
+            ],
+            "SUBSTACK": [
+              2,
+              "Ball_61"
+            ],
+            "SUBSTACK2": [
+              2,
+              "Ball_62"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_65": {
+          "opcode": "control_if",
+          "next": null,
+          "parent": "Ball_57",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Ball_58"
+            ],
+            "SUBSTACK": [
+              2,
+              "Ball_59"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_66": {
+          "opcode": "operator_equals",
+          "next": null,
+          "parent": "Ball_74",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Status",
+                "v_Status"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "serve"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_67": {
+          "opcode": "data_setvariableto",
+          "next": "Ball_68",
+          "parent": "Ball_74",
+          "inputs": {
+            "VALUE": [
+              3,
+              [
+                12,
+                "Paddle X",
+                "v_Paddle_X"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Ball X",
+              "v_Ball_X"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_68": {
+          "opcode": "data_setvariableto",
+          "next": "Ball_69",
+          "parent": "Ball_67",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "-134"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Ball Y",
+              "v_Ball_Y"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_69": {
+          "opcode": "motion_gotoxy",
+          "next": "Ball_73",
+          "parent": "Ball_68",
+          "inputs": {
+            "X": [
+              3,
+              [
+                12,
+                "Ball X",
+                "v_Ball_X"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "Y": [
+              3,
+              [
+                12,
+                "Ball Y",
+                "v_Ball_Y"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_70": {
+          "opcode": "sensing_keyoptions",
+          "next": null,
+          "parent": "Ball_71",
+          "inputs": {},
+          "fields": {
+            "KEY_OPTION": [
+              "space",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "Ball_71": {
+          "opcode": "sensing_keypressed",
+          "next": null,
+          "parent": "Ball_73",
+          "inputs": {
+            "KEY_OPTION": [
+              2,
+              "Ball_70"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_72": {
+          "opcode": "data_setvariableto",
+          "next": null,
+          "parent": "Ball_73",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "play"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Status",
+              "v_Status"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_73": {
+          "opcode": "control_if",
+          "next": null,
+          "parent": "Ball_69",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Ball_71"
+            ],
+            "SUBSTACK": [
+              2,
+              "Ball_72"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_74": {
+          "opcode": "control_if",
+          "next": "Ball_79",
+          "parent": "Ball_85",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Ball_66"
+            ],
+            "SUBSTACK": [
+              2,
+              "Ball_67"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_75": {
+          "opcode": "operator_equals",
+          "next": null,
+          "parent": "Ball_79",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Status",
+                "v_Status"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "play"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_76": {
+          "opcode": "operator_equals",
+          "next": null,
+          "parent": "Ball_77",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Status",
+                "v_Status"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "play"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_77": {
+          "opcode": "control_if",
+          "next": null,
+          "parent": "Ball_78",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Ball_76"
+            ],
+            "SUBSTACK": [
+              2,
+              "Ball_11"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_78": {
+          "opcode": "control_repeat",
+          "next": null,
+          "parent": "Ball_79",
+          "inputs": {
+            "TIMES": [
+              1,
+              [
+                10,
+                "2"
+              ]
+            ],
+            "SUBSTACK": [
+              2,
+              "Ball_77"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_79": {
+          "opcode": "control_if",
+          "next": "Ball_84",
+          "parent": "Ball_74",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Ball_75"
+            ],
+            "SUBSTACK": [
+              2,
+              "Ball_78"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_80": {
+          "opcode": "operator_equals",
+          "next": null,
+          "parent": "Ball_82",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Status",
+                "v_Status"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "won"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_81": {
+          "opcode": "operator_equals",
+          "next": null,
+          "parent": "Ball_82",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Status",
+                "v_Status"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "over"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_82": {
+          "opcode": "operator_or",
+          "next": null,
+          "parent": "Ball_84",
+          "inputs": {
+            "OPERAND1": [
+              2,
+              "Ball_80"
+            ],
+            "OPERAND2": [
+              2,
+              "Ball_81"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_83": {
+          "opcode": "looks_hide",
+          "next": null,
+          "parent": "Ball_84",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_84": {
+          "opcode": "control_if",
+          "next": null,
+          "parent": "Ball_79",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Ball_82"
+            ],
+            "SUBSTACK": [
+              2,
+              "Ball_83"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_85": {
+          "opcode": "control_forever",
+          "next": null,
+          "parent": "Ball_86",
+          "inputs": {
+            "SUBSTACK": [
+              2,
+              "Ball_74"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Ball_86": {
+          "opcode": "event_whenflagclicked",
+          "next": "Ball_85",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 30,
+          "y": 30
+        }
+      },
+      "comments": {
+        "guide": {
+          "blockId": null,
+          "x": 650,
+          "y": 30,
+          "width": 350,
+          "height": 240,
+          "minimized": false,
+          "text": "Global Ball X/Y are the physics coordinates. Each frame uses two substeps; tick waits for brick collision checks. Paddle contact changes horizontal velocity based on hit offset. Only downward-moving balls can bounce on the paddle."
+        }
+      },
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "assetId": "a527e9da73e728329ac319c395d9e72c",
+          "name": "ball",
+          "bitmapResolution": 1,
+          "md5ext": "a527e9da73e728329ac319c395d9e72c.svg",
+          "dataFormat": "svg",
+          "rotationCenterX": 7,
+          "rotationCenterY": 7
+        }
+      ],
+      "sounds": [],
+      "volume": 100,
+      "layerOrder": 2,
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "size": 100,
+      "direction": 90,
+      "draggable": false,
+      "rotationStyle": "don't rotate"
+    },
+    {
+      "isStage": false,
+      "name": "Brick",
+      "variables": {
+        "local_Brick_Clone": [
+          "Clone",
+          0
+        ],
+        "local_Brick_Column": [
+          "Column",
+          0
+        ],
+        "local_Brick_Row": [
+          "Row",
+          0
+        ],
+        "local_Brick_HP": [
+          "HP",
+          0
+        ]
+      },
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {
+        "Brick_1": {
+          "opcode": "data_setvariableto",
+          "next": "Brick_2",
+          "parent": "Brick_3",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Clone",
+              "local_Brick_Clone"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_2": {
+          "opcode": "looks_hide",
+          "next": null,
+          "parent": "Brick_1",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_3": {
+          "opcode": "event_whenflagclicked",
+          "next": "Brick_1",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 30,
+          "y": 30
+        },
+        "Brick_4": {
+          "opcode": "control_delete_this_clone",
+          "next": null,
+          "parent": "Brick_5",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_5": {
+          "opcode": "event_whenbroadcastreceived",
+          "next": "Brick_4",
+          "parent": null,
+          "inputs": {},
+          "fields": {
+            "BROADCAST_OPTION": [
+              "clear",
+              "msg_clear"
+            ]
+          },
+          "shadow": false,
+          "topLevel": true,
+          "x": 450,
+          "y": 30
+        },
+        "Brick_6": {
+          "opcode": "control_create_clone_of_menu",
+          "next": null,
+          "parent": "Brick_7",
+          "inputs": {},
+          "fields": {
+            "CLONE_OPTION": [
+              "_myself_",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "Brick_7": {
+          "opcode": "control_create_clone_of",
+          "next": "Brick_17",
+          "parent": "Brick_16",
+          "inputs": {
+            "CLONE_OPTION": [
+              2,
+              "Brick_6"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_8": {
+          "opcode": "data_setvariableto",
+          "next": "Brick_22",
+          "parent": "Brick_23",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Row",
+              "local_Brick_Row"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_9": {
+          "opcode": "data_setvariableto",
+          "next": "Brick_20",
+          "parent": "Brick_22",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Column",
+              "local_Brick_Column"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_10": {
+          "opcode": "operator_multiply",
+          "next": null,
+          "parent": "Brick_11",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Column",
+                "local_Brick_Column"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "62"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_11": {
+          "opcode": "operator_add",
+          "next": null,
+          "parent": "Brick_14",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "-186"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Brick_10"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_12": {
+          "opcode": "operator_multiply",
+          "next": null,
+          "parent": "Brick_13",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Row",
+                "local_Brick_Row"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "24"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_13": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Brick_14",
+          "inputs": {
+            "NUM1": [
+              1,
+              [
+                10,
+                "94"
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Brick_12"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_14": {
+          "opcode": "motion_gotoxy",
+          "next": "Brick_15",
+          "parent": "Brick_20",
+          "inputs": {
+            "X": [
+              2,
+              "Brick_11"
+            ],
+            "Y": [
+              2,
+              "Brick_13"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_15": {
+          "opcode": "data_setvariableto",
+          "next": "Brick_16",
+          "parent": "Brick_14",
+          "inputs": {
+            "VALUE": [
+              3,
+              [
+                12,
+                "Armor",
+                "v_Armor"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "HP",
+              "local_Brick_HP"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_16": {
+          "opcode": "data_setvariableto",
+          "next": "Brick_7",
+          "parent": "Brick_15",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Clone",
+              "local_Brick_Clone"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_17": {
+          "opcode": "data_setvariableto",
+          "next": "Brick_18",
+          "parent": "Brick_7",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Clone",
+              "local_Brick_Clone"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_18": {
+          "opcode": "data_changevariableby",
+          "next": "Brick_19",
+          "parent": "Brick_17",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Bricks",
+              "v_Bricks"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_19": {
+          "opcode": "data_changevariableby",
+          "next": null,
+          "parent": "Brick_18",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Column",
+              "local_Brick_Column"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_20": {
+          "opcode": "control_repeat",
+          "next": "Brick_21",
+          "parent": "Brick_9",
+          "inputs": {
+            "TIMES": [
+              1,
+              [
+                10,
+                "7"
+              ]
+            ],
+            "SUBSTACK": [
+              2,
+              "Brick_14"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_21": {
+          "opcode": "data_changevariableby",
+          "next": null,
+          "parent": "Brick_20",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Row",
+              "local_Brick_Row"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_22": {
+          "opcode": "control_repeat",
+          "next": null,
+          "parent": "Brick_8",
+          "inputs": {
+            "TIMES": [
+              3,
+              [
+                12,
+                "Rows",
+                "v_Rows"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "SUBSTACK": [
+              2,
+              "Brick_9"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_23": {
+          "opcode": "event_whenbroadcastreceived",
+          "next": "Brick_8",
+          "parent": null,
+          "inputs": {},
+          "fields": {
+            "BROADCAST_OPTION": [
+              "build",
+              "msg_build"
+            ]
+          },
+          "shadow": false,
+          "topLevel": true,
+          "x": 30,
+          "y": 180
+        },
+        "Brick_24": {
+          "opcode": "looks_switchcostumeto",
+          "next": "Brick_25",
+          "parent": "Brick_26",
+          "inputs": {
+            "COSTUME": [
+              3,
+              [
+                12,
+                "HP",
+                "local_Brick_HP"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_25": {
+          "opcode": "looks_show",
+          "next": null,
+          "parent": "Brick_24",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_26": {
+          "opcode": "control_start_as_clone",
+          "next": "Brick_24",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 450,
+          "y": 150
+        },
+        "Brick_27": {
+          "opcode": "operator_equals",
+          "next": null,
+          "parent": "Brick_39",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Clone",
+                "local_Brick_Clone"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_28": {
+          "opcode": "operator_equals",
+          "next": null,
+          "parent": "Brick_38",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Hit",
+                "v_Hit"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_29": {
+          "opcode": "motion_xposition",
+          "next": null,
+          "parent": "Brick_30",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_30": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Brick_31",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Ball X",
+                "v_Ball_X"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Brick_29"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_31": {
+          "opcode": "operator_mathop",
+          "next": null,
+          "parent": "Brick_32",
+          "inputs": {
+            "NUM": [
+              2,
+              "Brick_30"
+            ]
+          },
+          "fields": {
+            "OPERATOR": [
+              "abs",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_32": {
+          "opcode": "operator_lt",
+          "next": null,
+          "parent": "Brick_37",
+          "inputs": {
+            "OPERAND1": [
+              2,
+              "Brick_31"
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "33"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_33": {
+          "opcode": "motion_yposition",
+          "next": null,
+          "parent": "Brick_34",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_34": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Brick_35",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "Ball Y",
+                "v_Ball_Y"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              2,
+              "Brick_33"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_35": {
+          "opcode": "operator_mathop",
+          "next": null,
+          "parent": "Brick_36",
+          "inputs": {
+            "NUM": [
+              2,
+              "Brick_34"
+            ]
+          },
+          "fields": {
+            "OPERATOR": [
+              "abs",
+              null
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_36": {
+          "opcode": "operator_lt",
+          "next": null,
+          "parent": "Brick_37",
+          "inputs": {
+            "OPERAND1": [
+              2,
+              "Brick_35"
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "15"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_37": {
+          "opcode": "operator_and",
+          "next": null,
+          "parent": "Brick_38",
+          "inputs": {
+            "OPERAND1": [
+              2,
+              "Brick_32"
+            ],
+            "OPERAND2": [
+              2,
+              "Brick_36"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_38": {
+          "opcode": "operator_and",
+          "next": null,
+          "parent": "Brick_39",
+          "inputs": {
+            "OPERAND1": [
+              2,
+              "Brick_28"
+            ],
+            "OPERAND2": [
+              2,
+              "Brick_37"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_39": {
+          "opcode": "operator_and",
+          "next": null,
+          "parent": "Brick_59",
+          "inputs": {
+            "OPERAND1": [
+              2,
+              "Brick_27"
+            ],
+            "OPERAND2": [
+              2,
+              "Brick_38"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_40": {
+          "opcode": "data_setvariableto",
+          "next": "Brick_48",
+          "parent": "Brick_59",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "1"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Hit",
+              "v_Hit"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_41": {
+          "opcode": "operator_gt",
+          "next": null,
+          "parent": "Brick_48",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "VY",
+                "v_VY"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_42": {
+          "opcode": "motion_yposition",
+          "next": null,
+          "parent": "Brick_43",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_43": {
+          "opcode": "operator_subtract",
+          "next": null,
+          "parent": "Brick_44",
+          "inputs": {
+            "NUM1": [
+              2,
+              "Brick_42"
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "15"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_44": {
+          "opcode": "data_setvariableto",
+          "next": null,
+          "parent": "Brick_48",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Brick_43"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Ball Y",
+              "v_Ball_Y"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_45": {
+          "opcode": "motion_yposition",
+          "next": null,
+          "parent": "Brick_46",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_46": {
+          "opcode": "operator_add",
+          "next": null,
+          "parent": "Brick_47",
+          "inputs": {
+            "NUM1": [
+              2,
+              "Brick_45"
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "15"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_47": {
+          "opcode": "data_setvariableto",
+          "next": null,
+          "parent": "Brick_48",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Brick_46"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Ball Y",
+              "v_Ball_Y"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_48": {
+          "opcode": "control_if_else",
+          "next": "Brick_50",
+          "parent": "Brick_40",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Brick_41"
+            ],
+            "SUBSTACK": [
+              2,
+              "Brick_44"
+            ],
+            "SUBSTACK2": [
+              2,
+              "Brick_47"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_49": {
+          "opcode": "operator_multiply",
+          "next": null,
+          "parent": "Brick_50",
+          "inputs": {
+            "NUM1": [
+              3,
+              [
+                12,
+                "VY",
+                "v_VY"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "NUM2": [
+              1,
+              [
+                10,
+                "-1"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_50": {
+          "opcode": "data_setvariableto",
+          "next": "Brick_51",
+          "parent": "Brick_48",
+          "inputs": {
+            "VALUE": [
+              2,
+              "Brick_49"
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "VY",
+              "v_VY"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_51": {
+          "opcode": "data_changevariableby",
+          "next": "Brick_52",
+          "parent": "Brick_50",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "-1"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "HP",
+              "local_Brick_HP"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_52": {
+          "opcode": "data_changevariableby",
+          "next": "Brick_58",
+          "parent": "Brick_51",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "10"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Score",
+              "v_Score"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_53": {
+          "opcode": "operator_equals",
+          "next": null,
+          "parent": "Brick_58",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "HP",
+                "local_Brick_HP"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_54": {
+          "opcode": "data_changevariableby",
+          "next": "Brick_55",
+          "parent": "Brick_58",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "-1"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Bricks",
+              "v_Bricks"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_55": {
+          "opcode": "data_changevariableby",
+          "next": "Brick_56",
+          "parent": "Brick_54",
+          "inputs": {
+            "VALUE": [
+              1,
+              [
+                10,
+                "25"
+              ]
+            ]
+          },
+          "fields": {
+            "VARIABLE": [
+              "Score",
+              "v_Score"
+            ]
+          },
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_56": {
+          "opcode": "control_delete_this_clone",
+          "next": null,
+          "parent": "Brick_55",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_57": {
+          "opcode": "looks_switchcostumeto",
+          "next": null,
+          "parent": "Brick_58",
+          "inputs": {
+            "COSTUME": [
+              3,
+              [
+                12,
+                "HP",
+                "local_Brick_HP"
+              ],
+              [
+                10,
+                ""
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_58": {
+          "opcode": "control_if_else",
+          "next": null,
+          "parent": "Brick_52",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Brick_53"
+            ],
+            "SUBSTACK": [
+              2,
+              "Brick_54"
+            ],
+            "SUBSTACK2": [
+              2,
+              "Brick_57"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_59": {
+          "opcode": "control_if",
+          "next": null,
+          "parent": "Brick_60",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Brick_39"
+            ],
+            "SUBSTACK": [
+              2,
+              "Brick_40"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Brick_60": {
+          "opcode": "event_whenbroadcastreceived",
+          "next": "Brick_59",
+          "parent": null,
+          "inputs": {},
+          "fields": {
+            "BROADCAST_OPTION": [
+              "tick",
+              "msg_tick"
+            ]
+          },
+          "shadow": false,
+          "topLevel": true,
+          "x": 850,
+          "y": 30
+        }
+      },
+      "comments": {
+        "guide": {
+          "blockId": null,
+          "x": 650,
+          "y": 30,
+          "width": 350,
+          "height": 240,
+          "minimized": false,
+          "text": "Build creates 7 columns and 3\u20137 rows. Each clone inherits HP (1\u20133) and position. Pips show remaining hits. Collision separates the ball from the brick before reversing vertical velocity, avoiding repeated damage while overlapping. The hidden original never collides."
+        }
+      },
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "assetId": "ff7715ff79ea4c8574b11ad0194f4027",
+          "name": "brick-1-hit",
+          "bitmapResolution": 1,
+          "md5ext": "ff7715ff79ea4c8574b11ad0194f4027.svg",
+          "dataFormat": "svg",
+          "rotationCenterX": 27,
+          "rotationCenterY": 9
+        },
+        {
+          "assetId": "7215a08fc3f245b6d242a931c59aa3ed",
+          "name": "brick-2-hit",
+          "bitmapResolution": 1,
+          "md5ext": "7215a08fc3f245b6d242a931c59aa3ed.svg",
+          "dataFormat": "svg",
+          "rotationCenterX": 27,
+          "rotationCenterY": 9
+        },
+        {
+          "assetId": "4a91c4fd0cfa09da1eab8b00695cc92a",
+          "name": "brick-3-hit",
+          "bitmapResolution": 1,
+          "md5ext": "4a91c4fd0cfa09da1eab8b00695cc92a.svg",
+          "dataFormat": "svg",
+          "rotationCenterX": 27,
+          "rotationCenterY": 9
+        }
+      ],
+      "sounds": [],
+      "volume": 100,
+      "layerOrder": 3,
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "size": 100,
+      "direction": 90,
+      "draggable": false,
+      "rotationStyle": "don't rotate"
+    },
+    {
+      "isStage": false,
+      "name": "Messages",
+      "variables": {},
+      "lists": {},
+      "broadcasts": {},
+      "blocks": {
+        "Messages_1": {
+          "opcode": "operator_equals",
+          "next": null,
+          "parent": "Messages_19",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Status",
+                "v_Status"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "serve"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Messages_2": {
+          "opcode": "motion_gotoxy",
+          "next": "Messages_4",
+          "parent": "Messages_19",
+          "inputs": {
+            "X": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ],
+            "Y": [
+              1,
+              [
+                10,
+                "-94"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Messages_3": {
+          "opcode": "looks_costume",
+          "next": null,
+          "parent": "Messages_4",
+          "inputs": {},
+          "fields": {
+            "COSTUME": [
+              "launch",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "Messages_4": {
+          "opcode": "looks_switchcostumeto",
+          "next": "Messages_5",
+          "parent": "Messages_2",
+          "inputs": {
+            "COSTUME": [
+              2,
+              "Messages_3"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Messages_5": {
+          "opcode": "looks_show",
+          "next": null,
+          "parent": "Messages_4",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Messages_6": {
+          "opcode": "operator_equals",
+          "next": null,
+          "parent": "Messages_18",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Status",
+                "v_Status"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "won"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Messages_7": {
+          "opcode": "motion_gotoxy",
+          "next": "Messages_9",
+          "parent": "Messages_18",
+          "inputs": {
+            "X": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ],
+            "Y": [
+              1,
+              [
+                10,
+                "-40"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Messages_8": {
+          "opcode": "looks_costume",
+          "next": null,
+          "parent": "Messages_9",
+          "inputs": {},
+          "fields": {
+            "COSTUME": [
+              "victory",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "Messages_9": {
+          "opcode": "looks_switchcostumeto",
+          "next": "Messages_10",
+          "parent": "Messages_7",
+          "inputs": {
+            "COSTUME": [
+              2,
+              "Messages_8"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Messages_10": {
+          "opcode": "looks_show",
+          "next": null,
+          "parent": "Messages_9",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Messages_11": {
+          "opcode": "operator_equals",
+          "next": null,
+          "parent": "Messages_17",
+          "inputs": {
+            "OPERAND1": [
+              3,
+              [
+                12,
+                "Status",
+                "v_Status"
+              ],
+              [
+                10,
+                ""
+              ]
+            ],
+            "OPERAND2": [
+              1,
+              [
+                10,
+                "over"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Messages_12": {
+          "opcode": "motion_gotoxy",
+          "next": "Messages_14",
+          "parent": "Messages_17",
+          "inputs": {
+            "X": [
+              1,
+              [
+                10,
+                "0"
+              ]
+            ],
+            "Y": [
+              1,
+              [
+                10,
+                "-40"
+              ]
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Messages_13": {
+          "opcode": "looks_costume",
+          "next": null,
+          "parent": "Messages_14",
+          "inputs": {},
+          "fields": {
+            "COSTUME": [
+              "game-over",
+              null
+            ]
+          },
+          "shadow": true,
+          "topLevel": false
+        },
+        "Messages_14": {
+          "opcode": "looks_switchcostumeto",
+          "next": "Messages_15",
+          "parent": "Messages_12",
+          "inputs": {
+            "COSTUME": [
+              2,
+              "Messages_13"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Messages_15": {
+          "opcode": "looks_show",
+          "next": null,
+          "parent": "Messages_14",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Messages_16": {
+          "opcode": "looks_hide",
+          "next": null,
+          "parent": "Messages_17",
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Messages_17": {
+          "opcode": "control_if_else",
+          "next": null,
+          "parent": "Messages_18",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Messages_11"
+            ],
+            "SUBSTACK": [
+              2,
+              "Messages_12"
+            ],
+            "SUBSTACK2": [
+              2,
+              "Messages_16"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Messages_18": {
+          "opcode": "control_if_else",
+          "next": null,
+          "parent": "Messages_19",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Messages_6"
+            ],
+            "SUBSTACK": [
+              2,
+              "Messages_7"
+            ],
+            "SUBSTACK2": [
+              2,
+              "Messages_17"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Messages_19": {
+          "opcode": "control_if_else",
+          "next": null,
+          "parent": "Messages_20",
+          "inputs": {
+            "CONDITION": [
+              2,
+              "Messages_1"
+            ],
+            "SUBSTACK": [
+              2,
+              "Messages_2"
+            ],
+            "SUBSTACK2": [
+              2,
+              "Messages_18"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Messages_20": {
+          "opcode": "control_forever",
+          "next": null,
+          "parent": "Messages_21",
+          "inputs": {
+            "SUBSTACK": [
+              2,
+              "Messages_19"
+            ]
+          },
+          "fields": {},
+          "shadow": false,
+          "topLevel": false
+        },
+        "Messages_21": {
+          "opcode": "event_whenflagclicked",
+          "next": "Messages_20",
+          "parent": null,
+          "inputs": {},
+          "fields": {},
+          "shadow": false,
+          "topLevel": true,
+          "x": 30,
+          "y": 30
+        }
+      },
+      "comments": {},
+      "currentCostume": 0,
+      "costumes": [
+        {
+          "assetId": "ab43a88d1f293225c1e514b23531a48b",
+          "name": "launch",
+          "bitmapResolution": 1,
+          "md5ext": "ab43a88d1f293225c1e514b23531a48b.svg",
+          "dataFormat": "svg",
+          "rotationCenterX": 185,
+          "rotationCenterY": 43
+        },
+        {
+          "assetId": "d081c331cd48b17609914d72c4c1b40d",
+          "name": "victory",
+          "bitmapResolution": 1,
+          "md5ext": "d081c331cd48b17609914d72c4c1b40d.svg",
+          "dataFormat": "svg",
+          "rotationCenterX": 185,
+          "rotationCenterY": 43
+        },
+        {
+          "assetId": "538f07c3079338272691d7351b5bfd83",
+          "name": "game-over",
+          "bitmapResolution": 1,
+          "md5ext": "538f07c3079338272691d7351b5bfd83.svg",
+          "dataFormat": "svg",
+          "rotationCenterX": 185,
+          "rotationCenterY": 43
+        }
+      ],
+      "sounds": [],
+      "volume": 100,
+      "layerOrder": 4,
+      "visible": false,
+      "x": 0,
+      "y": 0,
+      "size": 100,
+      "direction": 90,
+      "draggable": false,
+      "rotationStyle": "don't rotate"
+    }
+  ],
+  "monitors": [
+    {
+      "id": "v_Level",
+      "mode": "default",
+      "opcode": "data_variable",
+      "params": {
+        "VARIABLE": "Level"
+      },
+      "spriteName": null,
+      "value": 0,
+      "width": 0,
+      "height": 0,
+      "x": 12,
+      "y": 26,
+      "visible": true,
+      "sliderMin": 0,
+      "sliderMax": 100,
+      "isDiscrete": true
+    },
+    {
+      "id": "v_Score",
+      "mode": "default",
+      "opcode": "data_variable",
+      "params": {
+        "VARIABLE": "Score"
+      },
+      "spriteName": null,
+      "value": 0,
+      "width": 0,
+      "height": 0,
+      "x": 167,
+      "y": 26,
+      "visible": true,
+      "sliderMin": 0,
+      "sliderMax": 100,
+      "isDiscrete": true
+    },
+    {
+      "id": "v_Lives",
+      "mode": "default",
+      "opcode": "data_variable",
+      "params": {
+        "VARIABLE": "Lives"
+      },
+      "spriteName": null,
+      "value": 0,
+      "width": 0,
+      "height": 0,
+      "x": 342,
+      "y": 26,
+      "visible": true,
+      "sliderMin": 0,
+      "sliderMax": 100,
+      "isDiscrete": true
+    }
+  ],
+  "extensions": [],
+  "meta": {
+    "semver": "3.0.0",
+    "vm": "0.2.0",
+    "agent": "Neon Breaker generator"
+  }
+}

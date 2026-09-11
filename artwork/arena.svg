@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360" viewBox="0 0 480 360">
+<rect width="480" height="360" fill="#0b1026"/>
+<path d="M8 46H472V354H8Z" fill="#111b38" stroke="#31476b" stroke-width="2"/>
+<path d="M8 315H472" stroke="#233659" stroke-dasharray="4 6"/>
+<text x="240" y="22" fill="#82fff0" font-family="sans-serif" font-size="13" font-weight="bold" text-anchor="middle">NEON BREAKER / 30 LEVEL CHALLENGE</text>
+<text x="240" y="348" fill="#afc3e2" font-family="sans-serif" font-size="10" text-anchor="middle">MOUSE or LEFT / RIGHT  •  SPACE to launch  •  Green flag to restart</text>
+</svg>
