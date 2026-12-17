@@ -1,9 +1,13 @@
-"""Build the individual projects from the corrected Scratch pack."""
+"""Build the individual projects from both Scratch collections."""
 import api,covers,hud
 import importlib,io,sys,hashlib,re,json,zipfile,traceback
 from pathlib import Path
+def module(n):
+    if not 1<=n<=15: raise ValueError('Choose a game from 1 to 15')
+    name=['maze','puzzles','arcade','orbit','city'][(n-1)//2] if n<=10 else ['bugs','lights','duel','joust','whack'][n-11]
+    return importlib.import_module(name)
 def build(n):
-    mod=importlib.import_module(['maze','puzzles','arcade','orbit','city'][(n-1)//2])
+    mod=module(n)
     api.reset()
     source=next(Path('base').glob(f'{n:02d}_*.sb3'))
     with zipfile.ZipFile(source) as z:
@@ -13,7 +17,7 @@ def build(n):
         mod.upgrade(n,p,z,api)
     st=p['targets'][0]
     api.costume(st,0,covers.cover(n,p))
-    if n in (3,4,5,6,7):covers.result(n,p)
+    if n in (3,4,5,6,7,11,12,14,15):covers.result(n,p)
     for k,v in list(st['blocks'].items()):
         if v['opcode']=='event_broadcast' and 'START' in str(v['inputs']):
             api.sound(st,k,'start')
@@ -36,7 +40,7 @@ def build(n):
     print(out,len(refs),'assets',sum(len(t['blocks']) for t in p['targets']),'blocks')
 if __name__=='__main__':
     errs=[]
-    for n in (list(map(int,sys.argv[1:])) or range(1,11)):
+    for n in (list(map(int,sys.argv[1:])) or range(1,16)):
         try:build(n)
         except Exception as e:traceback.print_exc();errs.append(n)
     if errs:sys.exit('Build failed: '+str(errs))

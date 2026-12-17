@@ -410,6 +410,9 @@ def smoke(f,out):
                 p.down=False
             p.tick(4)
         assert p.values()["Score"]>0 and p.values()["Cities"]==6
+    elif n>=11:
+        from build import module
+        module(n).simulate(p)
     else:p.tick(8)
     frame=p.frame()
     vis=[t for t in frame["targets"] if t.get("visible")]
@@ -519,8 +522,13 @@ if __name__=="__main__":
     failed=0
     for f in files:
         try:
-            smoke(f,args.out)
-            if args.extended:exercise_round(f)
+            p=smoke(f,args.out)
+            if args.extended:
+                if int(f.name[:2])<=10:exercise_round(f)
+                else:
+                    from build import module
+                    module(int(f.name[:2])).extended(p)
+                    print(f"{f.name} | round and restart passed")
         except Exception:
             print(f.name,"failed",file=sys.stderr)
             traceback.print_exc()

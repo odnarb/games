@@ -75,5 +75,5 @@ def check(path):
         print(f'{path.name}   {len(used)} blocks   {len(files)-1} assets   {len(raw)} JSON bytes')
 if __name__=='__main__':
     files=sorted(Path(sys.argv[1] if len(sys.argv)>1 else 'build').glob('*.sb3'))
-    assert len(files)==10
+    assert [int(f.name[:2]) for f in files]==list(range(1,16))
     for f in files:check(f)

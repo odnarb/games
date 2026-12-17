@@ -38,7 +38,7 @@ const img = async (n,game)=>{
 }
 const sheet=async (name,cols=2,w=480,types=['title','play'])=>{
   let layers=[],g=8,i=0,h=w*.75
-  for(let j=1;j<=10;j++)for(const k of types){
+  for(let j=1;j<=15;j++)for(const k of types){
     const f=out+'/'+k+String(j).padStart(2,'0')+'.png'
     if(!fs.existsSync(f))continue
     layers.push({input:await sharp(f).resize(w).png().toBuffer(),top:g+Math.floor(i/cols)*(h+g),left:g+i%cols*(w+g)})
@@ -46,13 +46,35 @@ const sheet=async (name,cols=2,w=480,types=['title','play'])=>{
   }
   if(i)await sharp({create:{width:cols*(w+g)+g,height:Math.ceil(i/cols)*(h+g)+g,channels:3,background:'#121421'}}).composite(layers).png().toFile(out+'/'+name+'.png')
 }
+// Keep the individual screenshots at twice the Scratch stage resolution.
+// Group each title and round so the gallery works even when viewed on its own.
+async function gallery(){
+ const files=fs.readdirSync(dir).filter(x=>x.endsWith('.sb3')).sort()
+ if(files.length!==15)throw Error('Build and simulate all 15 games before refreshing the gallery.')
+ fs.mkdirSync('screenshots',{recursive:true})
+ const w=320,h=240,g=18,part=5,group=2*w+part,rows=5,cols=3
+ const layers=[]
+ for(const [i,file] of files.entries()){
+   const stem=file.slice(0,-4), pre=stem.slice(0,2)
+   const x=g+(i%cols)*(group+g), y=g+Math.floor(i/cols)*(h+g)
+   for(const key of ['title','play']){
+     const path=out+'/'+key+pre+'.png', scene=key==='title'?'title':'gameplay'
+     await sharp(path).jpeg({quality:91,mozjpeg:true,chromaSubsampling:'4:4:4'}).toFile('screenshots/'+stem+'-'+scene+'.jpg')
+     layers.push({input:await sharp(path).resize(w,h).png().toBuffer(),left:x+(key==='title'?0:w+part),top:y})
+   }
+ }
+ await sharp({create:{width:cols*(group+g)+g,height:rows*(h+g)+g,channels:3,background:'#0b0e1c'}})
+   .composite(layers).png({palette:true,colours:256,dither:0.42,effort:8})
+   .toFile('Arcade-Preview.png')
+}
 ;(async()=>{
- for(let n=1;n<=10;n++){
+ for(let n=1;n<=15;n++){
    if(!fs.readdirSync(dir).some(x=>x.startsWith(String(n).padStart(2,'0')))) continue
    await img(n,false)
-   if(dir==='build'&&fs.existsSync('tools/frames/'+String(n).padStart(2,'0')+'.json'))try{await img(n,true)}catch(e){console.warn(n,e.message)}
+   if(dir==='build')await img(n,true)
  }
  await sheet('titles',2,480,['title'])
  await sheet('games',2,480,['play'])
- await sheet('preview',4,480)
+ await sheet('preview',6,320)
+ if(dir==='build' && out==='tools/render')await gallery()
 })()

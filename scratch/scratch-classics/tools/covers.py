@@ -7,7 +7,8 @@ import re,math
 import api
 FONT = Path(os.environ.get('ARCADE_FONT_DIR','fonts'))
 OUTLINES = json.loads(Path(__file__).with_name('lettering.json').read_text(encoding='utf-8'))
-names=['', 'Maze Runner','Snek','Minesweeper','Stack Shift','Star Swarm','Neon Rally','Drift Field','Lunar Lander','Road Hopper','Sky Shield']
+names=['', 'Maze Runner','Snek','Minesweeper','Stack Shift','Star Swarm','Neon Rally','Drift Field','Lunar Lander','Road Hopper','Sky Shield',
+       'Bug Barrage','Memory Lights','Tank Duel','Sky Joust','Whack Circuit']
 info=[None,
 ('Find the portal in all three mazes.', 'ARROW KEYS    Move'),
 ('Eat 16 apples. Avoid the walls and your tail.', 'ARROW KEYS    Steer'),
@@ -18,8 +19,15 @@ info=[None,
 ('Break the rocks. Keep your ship in one piece.', 'LEFT / RIGHT    Turn        UP    Thrust        F    Fire'),
 ('Land on the pad with speed below 2.6.', 'LEFT / RIGHT    Steer        UP    Thrust'),
 ('Cross six lanes of traffic five times.', 'ARROW KEYS    Hop'),
-('Stop 30 comets before the six cities fall.', 'MOUSE    Aim        CLICK or F    Pulse')]
-colors=['', '64f2ff 1063ba 073655 ff50b5','acff68 14915e 07594a ff7350','63ffdf 167898 084154 ffd346','ffcb66 8e35ee 582481 ff6496','8bf7ff 4d54ce 342083 ff5198','50efff 4169e0 302481 ff489c','79f4fa 385abb 262075 ff8a47','74f5e0 247591 203357 ffbe57','ffe779 d86032 58295a 74efd3','8defff 335bb5 3e2868 ff985b']
+('Stop 30 comets before the six cities fall.', 'MOUSE    Aim        CLICK or F    Pulse'),
+('Stop 25 bugs before you lose three lives.', 'LEFT / RIGHT    Move        HOLD F    Fire'),
+('Repeat the growing pattern for 12 rounds.', 'CLICK or 1 2 3 4    Play the lights in order'),
+('Two players. First to five hits wins.', 'P1    WASD + F        P2    ARROWS + M'),
+('Tag 12 rivals from above. Guard your three lives.', 'LEFT / RIGHT    Glide        UP    Flap'),
+('Whack 30 robo-moles in 30 seconds.', 'CLICK    Whack a mole')]
+colors=['', '64f2ff 1063ba 073655 ff50b5','acff68 14915e 07594a ff7350','63ffdf 167898 084154 ffd346','ffcb66 8e35ee 582481 ff6496','8bf7ff 4d54ce 342083 ff5198','50efff 4169e0 302481 ff489c','79f4fa 385abb 262075 ff8a47','74f5e0 247591 203357 ffbe57','ffe779 d86032 58295a 74efd3','8defff 335bb5 3e2868 ff985b',
+        'b5ff71 20a78c 0e4243 ff766a','76faff 544cdd 352362 ff67bc','68faff 2672d8 46285a ff5f9d',
+        'ffdf77 e68852 483478 9df4ff','67fff1 068baa 064458 ffa33c']
 def palette(n):return ['#'+v for v in colors[n].split()]
 @lru_cache(None)
 def font(hero):
@@ -70,9 +78,9 @@ def cover(n,p):
     for i,col in enumerate([b,a,'#ffffff']):
         out+=path(f'M{19+i*6} 13h4l-3 9h-4Z',col)
     out+=label('SCRATCH CLASSICS',42,21.5,11,'#e2eafa',1.7,anchor='start')
-    out+=label(f'{n:02d}   /   10',462,21.5,12,a,1.2,anchor='end')
-    for i in range(10):
-        out+=path(f'M{200+i*19} 15h15l-1.6 4h-15Z',a if i==n-1 else '#ffffff',f'opacity="{1 if i==n-1 else .15}"')
+    out+=label(f'{n:02d}   /   15',462,21.5,12,a,1.2,anchor='end')
+    for i in range(15):
+        out+=path(f'M{197+i*13} 15h10l-1.6 4h-10Z',a if i==n-1 else '#ffffff',f'opacity="{1 if i==n-1 else .15}"')
     name=names[n].upper()
     for j,col in [(6,'#050718'),(4,b),(2,a),(0,'url(#chrome)')]:
         out+=label(name,237,85+j,78 if len(name)>5 else 88,col,.55,True,420,extra='stroke="#050718" stroke-width="6" stroke-linejoin="round"' if j==6 else '')
@@ -143,7 +151,9 @@ def result(n,p):
             hat=api.block(t,'event_whenbroadcastreceived',fields={'BROADCAST_OPTION':[trigger,events[trigger]]},x=40+i*275,y=40)
         else:continue
         if i<2:api.append(t,hat,'looks_hide');continue
-        msg={3:('ALL CLEAR','MINE HIT'),4:('BOARD CLEAR','STACK FULL'),5:('SWARM CLEARED','GAME OVER'),6:('LEFT WINS','RIGHT WINS'),7:('FIELD CLEAR','GAME OVER')}[n][i-2]
+        msg={3:('ALL CLEAR','MINE HIT'),4:('BOARD CLEAR','STACK FULL'),5:('SWARM CLEARED','GAME OVER'),6:('LEFT WINS','RIGHT WINS'),7:('FIELD CLEAR','GAME OVER'),
+             11:('GARDEN SAVED','GAME OVER'),12:('PERFECT MEMORY','PATTERN MISSED'),
+             14:('SKY CHAMPION','GAME OVER'),15:('CIRCUIT CLEAR','TIME UP')}[n][i-2]
         a,b,c,d=palette(n)
         col=a if i==2 else d
         out=rect(0,0,480,360,'#050920').replace('rx="0"','opacity=".62"')

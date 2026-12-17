@@ -11,7 +11,12 @@ layout={
 7:[('SCORE',6,5,120,0),('LIVES',1,134,78,0)],
 8:[('FUEL',3,5,96,0),('SPEED',4,108,120,2),('SCORE',5,236,116,0)],
 9:[('CROSSED',1,5,98,0),('LIVES',1,111,80,0)],
-10:[('SCORE',3,5,102,0),('CITIES',1,117,90,0)]}
+10:[('SCORE',3,5,102,0),('CITIES',1,117,90,0)],
+11:[('SCORE',3,7,105,0),('LIVES',1,121,78,0)],
+12:[('SCORE',2,7,99,0),('ROUND',2,116,99,0)],
+13:[('PLAYER 1',1,10,98,0),('PLAYER 2',1,372,98,0)],
+14:[('SCORE',3,7,105,0),('LIVES',1,121,78,0)],
+15:[('SCORE',3,6,104,0),('TIME',2,119,90,0)]}
 def digit(p,idx,x,y,color,place,decimal):
     stage=p['targets'][0]
     start=next(k for k,v in stage['broadcasts'].items() if v=='START')
@@ -55,7 +60,7 @@ def setup(n,p):
                 block['opcode']='data_hidevariable'
     s=''
     for i,(word,count,x,w,dec) in enumerate(layout[n]):
-        col=d if n==6 and i==1 else a
+        col=d if n in (6,13) and i==1 else a
         s+=covers.rect(x,3,w,19,'#070f23',4)
         s+=covers.rect(x+2,7,2.5,11,col,1)
         s+=covers.label(word,x+10,16.5,11,'#f0f5ff',.6,limit=w-9.8*count-20,anchor='start')
