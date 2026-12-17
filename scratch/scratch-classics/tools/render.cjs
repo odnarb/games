@@ -9,6 +9,13 @@ const img = async (n,game)=>{
   let key=game?'play':'title'
   let stage = p.targets[0], bg = stage.costumes[game?stage.currentCostume:0]
   let layers=[],cache={}
+  if(!game){
+    for(const t of data.targets.filter(t=>t.visible)){
+      const c=t.costumes[t.currentCostume]
+      const input=c.dataFormat==='jpg'?asset(c.md5ext):await raster(asset(c.md5ext))
+      layers.push({input,left:(240+t.x)*scale-c.rotationCenterX*scale/c.bitmapResolution,top:(180-t.y)*scale-c.rotationCenterY*scale/c.bitmapResolution})
+    }
+  }
   if(game){
     for(const t of p.targets.filter(t=>t.visible).sort((a,b)=>a.layerOrder-b.layerOrder)){
       const c=t.costumes[t.currentCostume],k=c.md5ext

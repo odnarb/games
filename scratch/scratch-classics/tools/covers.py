@@ -52,122 +52,84 @@ def path(d,c,extra=''):return f'<path d="{d}" fill="{c}" {extra}/>'
 def line(d,c,w=1,a=1):return path(d,'none',f'stroke="{c}" stroke-width="{w}" opacity="{a}" stroke-linejoin="round" stroke-linecap="round"')
 def rect(x,y,w,h,c,r=0):return f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="{r}" fill="{c}"/>'
 def dot(x,y,r,c,a=1):return f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}" opacity="{a}"/>'
-def hero(n,targets):
-    T={t['name']:t for t in targets}
-    uid=0
-    def sprite(name,x,y,s,idx=0,rot=0):
-        nonlocal uid
-        t=targets[name] if isinstance(name,int) else T[name]
-        c=t['costumes'][idx];uid+=1
-        b=api.assets[c['md5ext']].decode()
-        b=b[b.index('>',b.index('<svg'))+1:b.rindex('</svg>')]
-        for ide in set(re.findall(r'\bid="([^"]+)"',b)):
-            u='img'+str(uid)+'_'+ide
-            b=b.replace(f'id="{ide}"',f'id="{u}"').replace(f'url(#{ide})',f'url(#{u})')
-        return f'<g transform="translate({x} {y}) rotate({rot}) scale({s}) translate({-c["rotationCenterX"]} {-c["rotationCenterY"]})">{b}</g>'
-    a,b,c,d=palette(n);art=''
-    if n==1:
-        for side in (0,1):
-            g='M0 136H61V164H110V136H158 M0 164H32V193H138V222H90 M0 222H55V249 M138 163H164'
-            art+=f'<g transform="translate({480 if side else 0} 0) scale({-1 if side else 1} 1)">'+line(g,'#081127',10)+line(g,b,6)+line(g,a,2)+'</g>'
-        art+=sprite('Goal',287,172,2.4)+sprite('Runner',202,187,3.6,rot=-9)
-    if n==2:
-        for i,(x,y) in enumerate([(102,199),(135,199),(135,166),(135,133),(168,133),(201,133),(201,166),(201,199),(234,199),(267,199)]):
-            art+=sprite('Body1',x,y,1.76)
-        art+=sprite('Head',268,159,2.6)+sprite('Food',351,164,3,rot=13)
-    if n==3:
-        ts=[i for i,t in enumerate(targets) if t['name'].startswith('Cell')]
-        mine=next(((i,j) for i in ts for j,v in enumerate(targets[i]['costumes']) if 'mine' in v['name'].lower()),(ts[1],2))
-        art+=sprite(ts[0],135,180,1.2,0,-16)+sprite(ts[0],343,180,1.2,0,16)+sprite(ts[0],185,178,1.55,1,-9)+sprite(ts[-1],295,178,1.55,1,9)+sprite(*[mine[0],240,169,2.0,mine[1]])
-    if n==4:
-        for j,(ox,oy,tilelist) in enumerate([(131,153,[(0,0),(0,1),(1,1),(2,1)]),(223,129,[(0,0),(0,1),(0,2),(1,1)]),(288,148,[(1,0),(2,0),(0,1),(1,1)])]):
-            art+=f'<g transform="rotate({-11+j*11} {ox+27} {oy+30})">'
-            for x,y in tilelist:
-                art+=sprite('Active1',ox+x*31,oy+y*31,1.58,(j*2+1)%len(T['Active1']['costumes']))
-            art+='</g>'
-    if n==5:
-        for i,(x,y,s) in enumerate([(68,160,.97),(128,163,1.7),(240,161,3.35),(352,163,1.7),(412,160,.97)]):
-            art+=sprite('Invader'+str([1,6,11,6,1][i]),x,y,s,rot=(i-2)*10)
-        art+=sprite('Player',240,221,1.36)
-    if n==6:
-        art+=sprite('Paddle1',109,188,1.24,rot=13)+sprite('Paddle2',371,156,1.24,rot=13)
-        for i in range(9):
-            art+=dot(162+i*14,202-i*5,5+i*1.2,a,(i+1)/13)
-        art+=sprite('Ball',286,157,2.12)
-    if n==7:
-        for i,(x,y,s) in enumerate([(75,172,1),(152,145,.58),(339,200,.87),(395,155,1.54)]):
-            art+=sprite('Asteroid'+str(i+1),x,y,s,rot=23*i)
-        art+=sprite('Ship',235,176,1.91,min(1,len(T['Ship']['costumes'])-1),rot=-29)
-    if n==8:
-        for x in (117,359):
-            art+=line(f'M{x} 239v-45',a,2)+path(f'M{x} 193l27 8 -27 7Z',d)+dot(x,193,3,'#fff')
-        art+=sprite('Lander',240,168,1.95,min(1,len(T['Lander']['costumes'])-1),rot=0)
-    if n==9:
-        art+=sprite('Car1',94,185,1.7,rot=8)+sprite('Car2',386,166,1.7,rot=8)+sprite('Hopper',242,169,2.5,rot=-8)
-    if n==10:
-        art+=sprite('Blast',240,173,1.69)
-        for i,(x,y,s) in enumerate([(72,155,1.05),(136,174,1.74),(240,166,2.1),(357,147,1.3),(402,186,1.06)]):
-            art+=sprite('Comet '+str(i+1),x,y,s,rot=24)
-    return art
-def scene(n):
-    rng=Random(68+n)
-    a,b,c,d=palette(n)
-    out='<defs>'+gradient('nsky','#080c22',c,b)+gradient('nsun','#ffefad',d,b)+gradient('nshine',a+'/.52',a+'/0',rad=True)+gradient('nlow','#090f22/0','#090f22')+gradient('nlogo','#ffffff','#f5ffff',a)+'</defs>'
-    out+=rect(0,0,480,255,'url(#nsky)')+dot(240,182,202,'url(#nshine)')
-    for j in range(93):
-        x=rng.randint(4,476);y=rng.randint(16,205)
-        r=rng.choice([.4,.5,.6,.7,1.0,1.2])
-        out+=dot(x,y,r,'#ffffff',rng.choice([.25,.4,.5,.8]))
-        if j%13==0:out+=path(f'M{x} {y-4}l1 3 3 1 -3 1 -1 3 -1 -3 -3 -1 3 -1Z',a)
-    if n in (5,7,8,10):
-        for i in range(5):
-            x=rng.choice([rng.randrange(0,120),rng.randrange(370,480)]);y=rng.randrange(74,190)
-            out+=path(f'M{x} {y}l48 -22 -40 21Z',a,'opacity=".45"')
-    out+=dot(240,194,80,'url(#nsun)')+dot(240,194,87,'none')+f'<circle cx="240" cy="194" r="86" fill="none" stroke="{a}" opacity=".48"/>'
-    for j in range(8):
-        y=173+10*j;dx=math.floor(math.sqrt(80**2-(y-194)**2))-1
-        out+=rect(240-dx,y,2*dx,1+j/1.8,c)
-    for k in range(2):
-        g='M0 252'
-        x=0
-        while x<480:
-            y=round(195+23*k+rng.randint(-24,10)+.14*(165-abs(240-x)))
-            w=rng.randrange(12,32)
-            if n in [1,4,6,9,10]:
-                g+=f'L{x} {y}h{w}'
-            else:g+=f'L{x} {y}'
-            x+=w
-        out+=path(g+'L480 192V252Z',['#182044','#0b1231'][k])
-    if n==3:
-        for i in range(20):
-            x=rng.randint(12,467);y=rng.randint(109,222)
-            out+=f'<circle cx="{x}" cy="{y}" r="{rng.randint(1,7)}" fill="none" stroke="{a}" opacity=".45"/>'
-    if n==9:
-        out+=path('M0 122L480 173V222L0 171Z','#1d2039')
-        out+=line('M0 146L480 197',a,2,.6)
-    out+=rect(0,220,480,32,'url(#nlow)')+rect(0,251,480,109,'#090f22')
-    return out
 def cover(n,p):
     a,b,c,d=palette(n)
-    out=scene(n)
-    out+=hero(n,p['targets'])
+    rng=Random(n+103)
+    out='<defs>'+gradient('coverSky','#070b19',c,'#080d20')+gradient('shade',c+'/.50','#090d20')+gradient('light',a+'/.58',b+'/.18',b+'/0',rad=True)+gradient('chrome','#fff','#f5ffff',a)+gradient('edge',a,'#ffffff',b)+'</defs>'
+    out+=rect(0,0,480,360,'#050917')+rect(0,0,480,112,'url(#coverSky)')+rect(0,230,480,130,'url(#shade)')
+    out+=f'<ellipse cx="242" cy="87" rx="245" ry="75" fill="url(#light)"/>'
+    for j in range(62):
+        x=rng.randrange(2,478);y=rng.randrange(29,93)
+        out+=dot(x,y,rng.choice([.4,.65,.95]),a,rng.choice([.17,.34,.65]))
+    for flip in [1,-1]:
+        out+=f'<g transform="translate({0 if flip==1 else 480} 0) scale({flip} 1)">'
+        for j in range(6):
+            out+=path(f'M0 {46+j*9}l{117-j*12} 0 -29 2H0Z',a,'opacity=".22"')
+            out+=line(f'M{14*j-4} 360l13 -19h22l9 -15',b,.75,.38)
+        out+='</g>'
     for i,col in enumerate([b,a,'#ffffff']):
-        out+=path(f'M{19+i*6} 15h4l-3 9h-4Z',col)
-    out+=label('SCRATCH CLASSICS',42,23.5,11,'#e2eafa',1.7,anchor='start')
-    out+=label(f'{n:02d}   /   10',462,23.5,12,a,1.2,anchor='end')
-    title=names[n].upper()
-    for j in [7,5,3,1,0]:
-        out+=label(title,237,93+j,78 if len(title)>5 else 88,['url(#nlogo)',a,'',b,'',b,'','#060b25'][j],.55,True,420,extra='stroke="#090f25" stroke-width="6" stroke-linejoin="round"' if j==7 else '')
-    goal,controls=info[n]
-    out+=label(goal,240,261,16,'#ffffff',limit=453)
-    out+=label(controls,240,285,12.7,'#bbcbdf',.28,limit=450)
-    out+=path('M154 306H337L327 340H144Z',b)
-    out+=path('M154 303H337L327 336H144Z',a)
-    out+=path('M169 313l10 6 -10 6Z','#080f21')+label('SPACE TO START',249,325,16,'#080f21',.65,limit=134)
+        out+=path(f'M{19+i*6} 13h4l-3 9h-4Z',col)
+    out+=label('SCRATCH CLASSICS',42,21.5,11,'#e2eafa',1.7,anchor='start')
+    out+=label(f'{n:02d}   /   10',462,21.5,12,a,1.2,anchor='end')
+    for i in range(10):
+        out+=path(f'M{200+i*19} 15h15l-1.6 4h-15Z',a if i==n-1 else '#ffffff',f'opacity="{1 if i==n-1 else .15}"')
+    name=names[n].upper()
+    for j,col in [(6,'#050718'),(4,b),(2,a),(0,'url(#chrome)')]:
+        out+=label(name,237,85+j,78 if len(name)>5 else 88,col,.55,True,420,extra='stroke="#050718" stroke-width="6" stroke-linejoin="round"' if j==6 else '')
+    out+=rect(0,99,480,1,a)+rect(0,244,480,1,a)
+    goal,keys=info[n]
+    out+=label(goal,240,266,16,'#ffffff',limit=453)
+    out+=label(keys,240,287,12.7,'#c6d5eb',.28,limit=450)
     for i in range(3):
-        for x in (117,344):
-            out+=path(f'M{x+7*i} 310h4l-6 18h-4Z',a,f'opacity="{.2+.21*(i if x==117 else 2-i)}"')
+        for x in (111,352):
+            out+=path(f'M{x+7*i} 313h4l-6 18h-4Z',a,f'opacity="{.2+.21*(i if x==111 else 2-i)}"')
     return api.svg(480,360,out)
+def keycap(n,phase):
+    a,b,c,d=palette(n)
+    out='<defs>'+gradient('keygloss','#ffffff',a,a)+'</defs>'
+    out+=path('M14 6H204L194 41H4Z',b)
+    out+=path('M14 2H204L194 37H4Z','url(#keygloss)')
+    out+=line('M15 4H201','#ffffff',1.3,.9)
+    offset=round(4*math.sin(phase*math.pi/4),2)
+    out+=path(f'M{25+offset} 13l11 6.5 -11 6.5Z','#0a1024')+label('SPACE TO START',114,25,16,'#080f21',.65,limit=134)
+    return api.svg(208,44,out)
+def title_sprites(n,p):
+    """The illustrated panel is a separate bitmap. The type and button remain vector art."""
+    st=p['targets'][0]
+    start=next(k for k,v in st['broadcasts'].items() if v=='START')
+    def layer(name,y):
+        t=dict(isStage=False,name=name,variables={},lists={},broadcasts={},blocks={},comments={},currentCostume=0,costumes=[],sounds=[],volume=100,layerOrder=1+max(t['layerOrder'] for t in p['targets']),visible=True,x=0,y=180-y,size=100,direction=90,draggable=False,rotationStyle="don't rotate")
+        p['targets'].append(t)
+        h=api.block(t,'event_whenflagclicked')
+        show=api.append(t,h,'looks_show')
+        h=api.block(t,'event_whenbroadcastreceived',fields={'BROADCAST_OPTION':['START',start]},x=370,y=35)
+        api.append(t,h,'looks_hide')
+        return t,show
+    picture,_=layer('Cover illustration',172)
+    data=Path(f'artwork/{n:02d}.jpg').read_bytes()
+    picture['costumes']=[dict(name=names[n],bitmapResolution=2,rotationCenterX=480,rotationCenterY=144,**api.asset(data,'jpg'))]
+    button,show=layer('Play',324)
+    for frame in range(8):
+        api.addcostume(button,'Play '+str(frame+1),keycap(n,frame),104,22)
+    loop=api.append(button,show,'control_repeat_until')
+    playing=next(k for k,v in st['variables'].items() if v[0]=='playing')
+    cond=api.block(button,'operator_equals',loop,inputs={'OPERAND1':[3,[12,'playing',playing],[10,'']],'OPERAND2':[1,[4,'1']]})
+    nxt=api.block(button,'looks_nextcostume',loop)
+    api.append(button,nxt,'control_wait',{'DURATION':[1,[4,'0.09']]})
+    button['blocks'][loop]['inputs']={'CONDITION':[2,cond],'SUBSTACK':[2,nxt]}
+    # Space, the picture, and the visible Play control all call the original guarded launch script.
+    key='cover_begin'
+    msg='Launch game'
+    st['broadcasts'][key]=msg
+    space=next(v for v in st['blocks'].values() if v['opcode']=='event_whenkeypressed' and v['fields']['KEY_OPTION'][0]=='space')
+    space.update(opcode='event_whenbroadcastreceived',fields={'BROADCAST_OPTION':[msg,key]})
+    trigger={'BROADCAST_INPUT':[1,[11,msg,key]]}
+    h=api.block(st,'event_whenkeypressed',fields={'KEY_OPTION':['space',None]},x=-330,y=30)
+    api.append(st,h,'event_broadcast',trigger)
+    for t in (button,picture):
+        h=api.block(t,'event_whenthisspriteclicked',x=370,y=215)
+        api.append(t,h,'event_broadcast',trigger)
+
 def result(n,p):
     import copy
     st=p['targets'][0]

@@ -13,7 +13,7 @@ def check(path):
         assert len({t['name'] for t in ts})==len(ts)
         assert stage['isStage'] and not p['extensions']
         assert stage['costumes'][stage['currentCostume']]['name']=='TITLE'
-        assert not any(t.get('visible') for t in ts)
+        assert {t['name'] for t in ts if t.get('visible')}=={'Cover illustration','Play'}
         assert all(not m['visible'] for m in p['monitors'])
         assert not any(v[2:] for v in stage['variables'].values())
         files={'project.json'}; used=set()
@@ -31,6 +31,9 @@ def check(path):
                     refs=[v.attrib['id'] for v in tree.iter() if 'id' in v.attrib]
                     assert len(refs)==len(set(refs)),(t['name'],c['name'],Counter(refs).most_common(3))
                     assert not any(n.tag.endswith('script') for n in tree.iter())
+                elif key.endswith('.jpg'):
+                    assert data.startswith(bytes.fromhex('ffd8')) and data.endswith(bytes.fromhex('ffd9'))
+                    assert c['bitmapResolution']==2 and c['rotationCenterX']==480 and c['rotationCenterY']==144
                 elif key.endswith('.wav'):
                     with wave.open(io.BytesIO(data),'rb') as wav:
                         assert wav.getnframes()==c['sampleCount'] and wav.getframerate()==c['rate']

@@ -8,7 +8,7 @@ Open the **build** folder for ten playable, editable Scratch 3 projects. Each fi
 
 1. Open a fresh project in the [Scratch editor](https://scratch.mit.edu/projects/editor/) or the Scratch desktop app. Save anything you have open first.
 2. Choose **File → Load from your computer** and select one of the **build** files below.
-3. Click the **green flag** and press **Space**. The green flag always returns to the title screen.
+3. Click the **green flag**. Start with **Space**, the **Play** button, or a click on the illustration. The green flag always returns to the title screen.
 
 | Game | Goal | Controls |
 | --- | --- | --- |
@@ -25,7 +25,7 @@ Open the **build** folder for ten playable, editable Scratch 3 projects. Each fi
 
 ## Preview
 
-Each pair shows the title and a simulated round rendered from the project’s actual vector assets.
+Each pair shows the title screen and a simulated round rendered from the assets in the Scratch project. The **Cover illustration** sprite holds a JPEG from **artwork**. The game scenes use editable vector costumes and backdrops.
 
 ![Ten title screens and ten gameplay scenes](Arcade-Preview.png)
 
@@ -40,7 +40,7 @@ python tools/smoke.py build --extended
 python tools/test_puzzles.py
 ```
 
-For one game, pass its number to the builder, for example `python tools/build.py 8`. The paired game modules modify the originals in memory. The shared modules provide SVG covers, score digits, synthesized audio and Scratch blocks. The builder leaves **base** unchanged.
+For one game, pass its number to the builder, for example `python tools/build.py 8`. The paired game modules modify the originals in memory. The shared modules provide the title screen layout, score digits, synthesized audio and Scratch blocks. The builder leaves **base** unchanged.
 
 The lettering cache holds vector outlines for the current captions. To generate new captions beyond the cache, install fontTools and point `ARCADE_FONT_DIR` to a directory containing `barlow-condensed/BarlowCondensed_700Bold_Italic.ttf` and `space-grotesk/SpaceGrotesk_700Bold.ttf`.
 
@@ -50,4 +50,4 @@ To refresh the optional preview after the simulation, run `node tools/render.cjs
 
 The package checks cover asset hashes, SVG parsing, WAV lengths, block references, variable links, and stage structure. The deterministic simulator reads the packaged blocks, exercises controls and scores, and follows each game through a round and restart or a new landing approach. Puzzle tests cover all 36 opening positions, flags, losses, wins, rotation, line clearing, and restarts.
 
-This simulator approximates timing and uses rectangular collision checks. It cannot verify Scratch’s pixel-level collisions, visual effects, audio playback, or browser performance. The remaining check before publishing is to load each build in Scratch, play a round with sound on, verify the score and end screen, and try restarting. Pay particular attention to the busy board in Stack Shift and the moving edges of vehicles in Road Hopper.
+This simulator approximates timing and uses rectangular collision checks. It cannot verify Scratch’s pixel-level collisions, visual effects, audio playback, or browser performance. For a manual check, load each build in Scratch, play a round with sound on, verify the score and end screen, and try restarting. Pay particular attention to the busy board in Stack Shift and the moving edges of vehicles in Road Hopper.

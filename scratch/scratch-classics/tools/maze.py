@@ -81,8 +81,27 @@ def make_maze(seed,min_steps,max_steps):
    j=rng.choice(cand);stack.append(j);seen.add(j);adj[i].add(j);adj[j].add(i)
   if min_steps<=steps<=max_steps and 10 not in adj[21] and 78 in adj[77]:return adj,steps
 
+# Soft lights use stacked strokes or transparent gradients so Scratch's SVG
+# renderer needs no filters. Finite animation frames are normal costumes.
+def ramp(key,*stops,radial=False,origin='50% 50%'):
+ tag='radialGradient' if radial else 'linearGradient'
+ a,b=origin.split()
+ attr=(f'cx="{a}" cy="{b}" r="58%"' if radial else 'x1="0%" x2="0%" y1="0%" y2="100%"')
+ values=''.join(f'<stop offset="{round(100*j/(len(stops)-1),2)}%" stop-color="{c.split("/")[0]}" stop-opacity="{c.split("/")[-1] if "/" in c else "1"}"/>' for j,c in enumerate(stops))
+ return f'<defs><{tag} id="{key}" {attr}>{values}</{tag}></defs>'
+def group(s,move='',alpha=1):
+ t=f' transform="{move}"' if move else ''
+ return f'<g{t} opacity="{alpha}">{s}</g>'
+def oval(x,y,w,h,c):
+ return f'<ellipse cx="{x}" cy="{y}" rx="{w}" ry="{h}" fill="{c}"/>'
+def star(x,y,r,c):
+ return group(path('M0 -1Q.08 -.09 .8 0Q.08 .09 0 1Q-.08 .09 -.8 0Q-.08 -.09 0 -1',c),f'translate({x} {y}) scale({r})')
+
 def maze_wall(index,adj):
- dark,mid,bright=[('#175895','#4bb8fb','#a6f5ff'),('#096a62','#13bc97','#b0ffcc'),('#af4025','#ff9244','#fff8a7')][index]
+ # Draw each segment using identical coordinates to the movement grid.
+ shade,metal,tube,lit,core=[('#071444','#1c4b87','#006ff2','#09d7ff','#c9ffff'),
+   ('#062638','#157162','#00be94','#3cffbb','#e8ffdd'),
+   ('#481330','#982854','#ff442a','#ff9a25','#fff5a2')][index]
  strokes=''; ends=collections.Counter()
  for i,adjacent in enumerate(adj):
   x=20+40*(i%11);y=30+40*(i//11)
@@ -91,45 +110,102 @@ def maze_wall(index,adj):
   if i//11<7 and i+11 not in adjacent:
    strokes+=f'M{x} {y+40}h40';ends[(x,y+40)]+=1;ends[(x+40,y+40)]+=1
  strokes+='M20 30H460V350H20Z'
- s='<g transform="translate(0,3)">'+line(strokes,'#07091c',12)+'</g>'
- s+=line(strokes,dark,10)+line(strokes,mid,6)+line(strokes,bright,2)
- for (x,y),n in ends.items():
-  if n!=1 or x in (20,460) or y in (30,350):continue
-  s+=dot(x,y,6,dark)+dot(x,y,4,bright)+dot(x,y,2,dark)
+ tag=f'N{index}'
+ s=ramp(tag+'pin','#e9fdff','#759bca','#364876','#070f22')
+ s+=ramp(tag+'glow',lit,lit+'/.25',tube+'/0',radial=True)
+ s+=group(line(strokes,'#010315',14),'translate(0 3.5)',.9)
+ s+=group(line(strokes,tube,24),'',.065)+group(line(strokes,tube,18),'',.1)
+ s+=line(strokes,'#050b24',13)+group(line(strokes,metal,11),'translate(0 -.5)')
+ s+=line(strokes,shade,9.4)+line(strokes,tube,7.2)+group(line(strokes,lit,5),'translate(0 -.65)')
+ s+=group(line(strokes,core,2.2),'translate(0 -1.2)')+group(line(strokes,'#ffffff',.8),'translate(0 -1.7)')
+ for (x,y),n in sorted(ends.items()):
+  if n==2 or x in (20,460) or y in (30,350):continue
+  if n==1:
+   s+=dot(x,y,15,f'url(#{tag}glow)')+dot(x,y+1,7.8,'#080f26')+dot(x,y-.3,7,f'url(#{tag}pin)')+dot(x,y,5.5,shade)+dot(x,y,4,tube)+dot(x,y,3,lit)+dot(x-.5,y-1,2,core)+dot(x-1.2,y-1.8,1,'#fff')
+  else:s+=dot(x,y,11,f'url(#{tag}glow)')+dot(x,y,3.4,core)+star(x,y-.5,6,'#ffffff')
+ for x in (20,460):
+  for y in (30,350):
+   s+=rect(x-6,y-6,12,12,3,f'url(#{tag}pin)')+dot(x,y,4,shade)+line(f'M{x-1.5} {y+1.5}l3 -3',lit,1.4)
+ s+=path('M314 6l5 -4h139l7 6v11l-4 3H324l-10 -10Z','#111b36')
+ s+=line('M320 2h138l7 6','#3d5379',1)
  for i in range(3):
-  x=410+i*17
-  s+=rect(x,10,13,7,2,bright if i<=index else '#394365')
- s+=label(396,18,'SECTOR 0'+str(index+1),11,bright,'end')
+  x=412+i*16
+  s+=path(f'M{x} 8h12l-4 9h-12Z',lit if i<=index else '#314565')
+  if i<=index:s+=line(f'M{x} 9h10',core,1)
+ s+=label(397,16.5,'SECTOR 0'+str(index+1),11,core,'end')
  return svg(480,360,s)
 
 def maze_field():
- s=gradient('floor','#111c38','#191731')+rect(0,0,480,360,0,'url(#floor)')
+ s=ramp('mzDeck','#1b2a4e','#080e21','#05081b')+rect(0,0,480,360,0,'url(#mzDeck)')
+ s+=ramp('mzPlate','#243057','#131d3d','#101632')
+ s+=ramp('mzPlate2','#1b274c','#121833','#0f1528')
+ s+=ramp('mzAura','#fd218d/.54','#ff258c/.15','#fc1186/0',radial=True)
  rng=random.Random(501)
  for i in range(88):
   x=40+40*(i%11);y=50+40*(i//11)
-  s+=rect(x-19,y-19,38,38,5,'#1c2947' if i%2==0 else '#192644')
-  if rng.random()<.3:
-   s+=line(f'M{x-10} {y+8}l6 -6h8l6 -6','#2b405c',1.5)+dot(x-10,y+8,2,'#345571')+dot(x+10,y-4,2,'#345571')
-  else:s+=rect(x-1.5,y-1.5,3,3,1,'#394b68')
- for x in (9,471):
-  for y in range(38,350,12):
-   s+=line(f'M{x-1} {y}l3 3','#384564',2)
- s+=dot(40,330,16,'#2b435b')+line('M35 325l6 5 -6 5M43 325l6 5 -6 5','#75aeaa',2)
+  plate='M-19 -14l5 -5h28l5 5v28l-5 5h-28l-5 -5Z'
+  a=path(plate,'#070d1e')+group(path(plate,'url(#mzPlate)' if i%2 else 'url(#mzPlate2)'),'translate(0 -1)')
+  a+=line('M-18 -14l4 -4h28l4 4','#354368',.7)+line('M-18 12l5 5h26l5 -5','#243154',.8)
+  a+=line('M-16 -10v5m32 13v4','#313c62',1)
+  if rng.random()<.28:
+   circuit='M-19 -3H-9l5 -5h8M19 2H9l-6 6h-7M-19 1H-7l3 -4h8l3 -4h12'
+   a+=group(line(circuit,'#354067',1.2),f'rotate({rng.randrange(4)*90})')
+  elif rng.random()<.24:
+   for m in range(3):
+    a+=line(f'M{-6+4*m} 3l4 -6','#090f27',2.5)+line(f'M{-6+4*m} 4l4 -6','#313957',.7)
+  else:a+=path('M0 -2l2 2 -2 2 -2 -2Z','#424c78')
+  s+=group(a,f'translate({x} {y})')
+ s+=dot(440,50,40,'url(#mzAura)')
+ s+=rect(30,320,20,20,5,'#192742')+line('M34 325l6 5 -6 5M42 325l6 5 -6 5','#6884ae',2)
+ for side in (0,1):
+  g=''
+  for j in range(4):
+   y=37+j*80
+   g+=rect(3,y,6,64,2,'#293864')+rect(3.5,y,5,63,2,'#080d25')
+   g+=line(''.join(f'M4 {y+5+6*m}l3 2' for m in range(10)),'#586693',1.25)
+   g+=dot(6,y+70,2,'#92477e')+dot(6,y+70,1,'#ffb1d8')
+  s+=group(g,'translate(480 0) scale(-1 1)' if side else '')
+ s+=line('M115 8h29l6 6h74l5 -5h62l7 7h11M114 12h28l5 6h86l5 -5h46','#436297',1)
+ s+=line('M150 14h55M256 9h17','#25aaff',1.3)
+ for x in [115,223,284,309]:s+=dot(x,{115:8,223:14,284:13,309:16}[x],1.5,'#61eafa')
  return svg(480,360,s)
 
-def portal():
- s=dot(20,20,17,'#672453')+dot(20,20,15,'#fe51bc')+dot(20,20,12,'#9b2356')+dot(20,20,10,'#541741')
- s+=line('M20 7Q32 8 33 20M20 33Q8 32 7 20','#ffd8f1',2)
- s+=path('M20 10L23 17 30 20 23 23 20 30 17 23 10 20 17 17Z','#ffedd6')
+def portal(frame=0):
+ key='gate'+str(frame)
+ s=ramp(key,'#ffe7ff','#ff76cf','#ba24db','#621284','#200c50',radial=True)
+ s+=ramp(key+'s','#ff16b8','#ff3b76/.55','#ff3199/0',radial=True)
+ s+=dot(20,20,19.8,'url(#'+key+'s)')+dot(20,20,14.8,'#690b6e')+dot(20,20,13.7,'#ff4097')+dot(20,20,12.7,'#fff1ff')+dot(20,20,11.5,'url(#'+key+')')
+ for j in range(3):
+  s+=group(line('M20 4A16 16 0 0 1 34 12','#ff95da',1.8)+dot(20,4,2,'#fff8da')+path('M20 9Q29 10 30 22Q26 14 20 9','#f573de'),f'rotate({j*120+frame*10} 20 20)')
+ pulse=9.6+1.8*math.sin(math.pi*frame/6)
+ s+=star(20,20,round(pulse,2),'#fffcad')+star(20,20,round(.76*pulse,2),'#fff')
  return svg(40,40,s)
 
 def robot():
- return svg(22,22,rect(1,5,20,15,6,'#fc8727')+rect(1,3,20,14,6,'#ffde49')+rect(3,4,15,2,1,'#ffffbc')+rect(5,7,15,9,4,'#201936')+rect(8,9,3,5,1.5,'#fff')+rect(15,9,3,5,1.5,'#fff')+rect(4,18,5,3,1,'#ffeab0')+rect(13,18,5,3,1,'#ffeab0'))
+ s=ramp('botShell','#ffffcd','#ffda1c','#ff9b0e','#ec4a11')
+ s+=ramp('botGlass','#083475','#101332','#0b1031')
+ s+=ramp('botEye','#f4ffff','#62fff9','#1cc7ff')
+ s+=oval(11,20,9.5,2,'#070c26')+line('M7 5L5 1.8','#becffb',1.2)+dot(5,1.8,1.8,'#fc7043')+dot(4.5,1.3,.9,'#fff7b4')
+ for x in (3,13):
+  s+=rect(x,16,6,5,1.5,'#556182')+rect(x+.6,16,4.8,4.5,1.4,'#182139')+line(f'M{x+1.2} 19h3.4','#85f1ff',1)
+ s+=rect(0,9,22,6,1.6,'url(#botShell)')+rect(1.5,3.3,19,15,5,'url(#botShell)')+rect(4.2,6.3,15.8,9.8,4,'#fff5a9')+rect(4.5,6.6,15.2,9.1,4,'url(#botGlass)')
+ s+=path('M5 11Q5 7 9 7H16L12 10Z','#375a95')+line('M5 5h9','#fffed4',1.1)
+ for x in (8,14.5):
+  s+=rect(x,8.6,2.8,5.2,1.4,'url(#botEye)')+dot(x+1.2,9.7,.65,'#ffffff')
+ s+=line('M2 11v2','#ffe877',.9)+rect(9,17,4,1,.5,'#562b3a')
+ return svg(22,22,s)
+
 
 def maze(p,api):
  st,walls,goal,runner=p['targets']
  api.costume(st,1,maze_field())
  api.costume(goal,0,portal());api.costume(runner,0,robot())
+ for i in range(1,12):api.addcostume(goal,'Flux '+str(i),portal(i),20,20)
+ g=Script(goal,st,api)
+ g.stack(-240,0,g.flag(),g.hide())
+ g.stack(100,0,g.start(),g.go(200,130),g.switch(1),g.show(),
+    g.until(g.eq(g.var('playing'),0),g.wait(.06),g.node('looks_nextcostume')))
+ g.finish()
  for target,x,y in ((goal,200,130),(runner,-200,-150)):
   target.update(x=x,y=y)
   for b in target['blocks'].values():
@@ -163,52 +239,105 @@ def maze(p,api):
  r.finish()
 
 def garden():
- s=gradient('pond','#183f40','#103537')+rect(0,0,480,360,0,'#0a2427')
- s+=rect(5,25,470,310,6,'#327456')+rect(7,27,466,306,5,'#a8c473')+rect(9,29,462,302,3,'url(#pond)')
- rng=random.Random(808)
+ # Deep teal pond, checkerboard shallows, dappled sun and a planted bank.
+ s=ramp('swWater','#378378','#156566','#0c4759','#113746')+rect(0,0,480,360,0,'#0b3432')
+ s+=ramp('swGlow','#fffac2/.27','#b8faac/.08','#91ed7e/0',radial=True)
+ s+=ramp('swRay','#fffbba/.23','#cdffad/.08','#8ef8b4/0')
+ s+=ramp('swBed','#163641','#114b3a','#06212d')
+ s+=ramp('swLeaf','#b3e347','#68ad27','#147846')
+ s+=ramp('swLeaf2','#70d36c','#15995c','#066055')
+ s+=ramp('swGold','#ffffb9','#ffcf25','#ec7228')
+ s+=ramp('swRose','#fff8da','#ff92b2','#f64f87')
+ s+=ramp('swPearl','#fffef1','#fff0ab','#fbb264')
+ s+=rect(0,0,480,360,0,'url(#swBed)')+rect(5,25,470,310,7,'#040e24')+rect(8,28,464,304,4,'url(#swWater)')
+ rng=random.Random(518)
  for y in range(15):
   for x in range(23):
    u=10+20*x;v=30+20*y
-   if (x+y)%2:s+=rect(u,v,20,20,1,'#194444')
-   if rng.random()<.09:
-    s+=line(f'M{u+10} {v+13}l-3 -3m3 3v-6m0 6l3 -4','#276054',1.4)
-   if x*y and not x%2 and not y%2:s+=dot(u,v,1,'#32806a')
- for i in range(41):
-  x=i*12
-  s+=line(f'M{x} 359l7 -14 12 -4','#1b593f',2)
-  s+=path(f'M{x} 350q-9 -1 -10 -11q11 -1 10 11M{x+6} 356q2 -13 15 -14q-1 13 -15 14',rng.choice(('#236345','#3a7f48','#296e43')))
-  if i%5==1:
-   for a in range(5):
-    t=math.pi*2*a/5
-    s+=dot(round(x+math.sin(t)*5,1),round(348+math.cos(t)*5,1),3.5,'#ffb797' if i%2 else '#fff1cb')
-   s+=dot(x,348,3,'#ffad38')
- for i in range(4):
-  x=125+i*18
-  s+=path(f'M{x} 18q-13 -1 -13 -11q12 -1 13 11M{x} 18q1 -9 11 -10q-1 9 -11 10','#4c9b58')
- s+=label(468,17,'16 APPLES TO WIN',11,'#d6f78f','end')
- s+=line('M332 9h8m-4 -4v8m-18 1h4m-2 -2v4','#f7af66',1.5)
+   if (x+y)%2:s+=rect(u,v,20,20,0,'#05283d','opacity=".135"')
+   if x*y and not x%2 and not y%2:s+=dot(u,v,.9,'#528785')
+ for a,b,c in [(35,115,140),(84,30,185),(440,325,95)]:s+=dot(a,b,c,'url(#swGlow)')
+ for a,b in [(54,24),(99,9),(128,66),(210,7),(238,23),(312,17)]:
+  s+=path(f'M{a} 28h{b}l-149 286h-{int(b*1.25)}Z','url(#swRay)')
+ for i in range(102):
+  x=rng.randrange(21,460);y=rng.randrange(41,320)
+  s+=group(oval(x,y,rng.randrange(1,4),.7,'#bafee3'),'',round(rng.uniform(.09,.3),2))
+ for x,y,sc in [(95,84,.74),(366,87,.85),(247,231,.75),(410,286,.55),(34,246,1),(271,136,.4)]:
+  s+=group(line('M-22 -5C-52 5 42 13 30 -2M-21 -10Q0 -14 19 -10M-14 0C-14 6 25 4 14 -1M24 10Q33 9 37 6','#92ecce',1.25),f'translate({x} {y}) scale({sc})',.34)
+  s+=group(star(x-14,y,3.7,'#e2ffdc')+star(x+19,y+4,2,'#fff8c4'),'',.65)
+ # Submerged koi silhouettes are deliberately darker and less saturated than the fruit.
+ for x,y,angle,sc in [(328,260,47,.8),(355,234,58,.58),(115,117,218,.68)]:
+  fish=path('M-7 1Q-23 -9 -32 -2Q-21 -2 -14 4Q-8 11 -4 9L-3 18Q6 18 8 10Q29 12 36 0Q27 -15 6 -10Q3 -22 -6 -19L-3 -10Q-14 -8 -16 -7Z','#043845')
+  fish+=path('M-18 1Q-31 -9 -41 -19Q-45 -2 -29 3Q-39 4 -40 13Q-30 13 -18 1','#043845')+path('M9 -8Q27 -9 32 0Q18 -3 9 -8','#87ba95')
+  s+=group(fish,f'translate({x} {y}) rotate({angle}) scale({sc})',.29)
+ for x,y,r,a in [(24,65,18,-35),(49,48,11,40),(440,315,14,-75),(457,288,10,33),(453,105,14,140),(26,292,8,-12)]:
+  leaf=oval(0,4,18,14,'#114139')+path('M0 0L16 -7A18 14 0 1 0 17 5Z','#4b935c')+line('M-16 -2Q-10 -15 7 -12M0 0L-6 -8M0 0L-12 4','#86b962',1.3)
+  s+=group(leaf,f'translate({x} {y}) rotate({a}) scale({round(r/18,2)})',.64)
+ s+=rect(9,29,462,302,2,'none','stroke="#d5f490" stroke-width="1.8" opacity=".86"')
+ def leaves(x,y,ang,scale,color):
+  body=path('M0 1Q-13 -12 -2 -25Q13 -15 0 1','url(#'+color+')')+line('M0 -1Q2 -8 -2 -23M0 -10L-5 -15M0 -6L4 -11','#d7ef76' if color=='swLeaf' else '#77c477',.95)
+  return group(body,f'translate({x} {y}) rotate({ang}) scale({scale})')
+ def bloom(x,y,r,c):
+  petals=''
+  for j in range(6):
+   petals+=group(path('M0 1C-11 -14 1 -17 4 -11Q7 -7 0 1','url(#'+c+')'),'rotate('+str(j*60)+')')
+  petals+=dot(0,0,5,'#c26522')+dot(0,-1,4,'url(#swGold)')+dot(-1,-2.5,1,'#fffacf')
+  return group(oval(0,4,14,12,'#083c30')+petals,f'translate({x} {y}) scale({r})')
+ for x in range(0,488,11):
+  s+=leaves(x,362,rng.randrange(-50,60),rng.choice([.85,1,1.3]),'swLeaf2' if x%3 else 'swLeaf')
+  s+=leaves(x+6,368,rng.randrange(-50,50),rng.choice([.9,1.1]),'swLeaf' if x%3 else 'swLeaf2')
+ for j in range(0,340,16):
+  for x,ang in [(0,51),(480,-43)]:
+   s+=leaves(x,j+30,ang+rng.randrange(-33,21),rng.choice([.45,.53,.58]),'swLeaf2' if j%3 else 'swLeaf')
+ for x,y,r,c in [(24,345,1.12,'swPearl'),(47,351,.66,'swRose'),(124,349,.78,'swRose'),(195,350,.65,'swPearl'),(273,344,.92,'swPearl'),(294,349,.54,'swRose'),(398,350,.65,'swPearl'),(457,345,1.18,'swRose'),(9,81,.57,'swPearl'),(472,162,.62,'swPearl'),(7,239,.6,'swRose')]:
+  s+=bloom(x,y,r,c)
+ for x in range(112,302,13):
+  s+=leaves(x,-1,rng.randrange(125,226),rng.choice([.78,.98,1.1]),'swLeaf' if x%2 else 'swLeaf2')
+ s+=bloom(167,10,.82,'swRose')+bloom(240,5,.6,'swPearl')+bloom(257,12,.76,'swRose')
+ s+=label(469,17,'16 APPLES TO WIN',11,'#fcffcb','end')
+ s+=star(325,12,6,'#ffdb72')+star(316,16,2.5,'#ffffb3')
  return svg(480,360,s)
 
-def head_svg():
- return svg(20,20,rect(.5,.5,19,19,8,'#4eb160')+rect(.5,.5,18.5,17,7,'#ccf25a')+rect(2,5,2,7,1,'#fbffac')+
-    dot(11,5.3,4,'white')+dot(11,14.6,4,'white')+dot(12.3,5.5,2.5,'#132c37')+dot(12.3,14.5,2.5,'#132c37')+dot(13,4.6,.85,'white')+dot(13,13.7,.85,'white')+dot(17.3,8,.9,'#36673b')+dot(17.3,12,.9,'#36673b'))
+def head_svg(blink=False):
+ key='eyeShut' if blink else 'eyeOpen'
+ s=ramp(key,'#ffff91','#d9fb37','#76cb1b','#289946')
+ s+=rect(.6,1,19.2,19,7.8,'#122925')+rect(.2,.2,19.3,18.7,8,'url(#'+key+')')
+ s+=line('M3 6q0 -3 5 -4M2.5 8v1','#ffffbd',1.4)+path('M2 12L6 10 4 14Z','#65af1e')
+ for y in (5.2,14):
+  if blink:s+=line(f'M11 {y-2.7}q2 2.5 0 5.4','#07342d',1.7)
+  else:
+   s+=dot(11,y+.3,4.35,'#387533')+dot(11,y,4.25,'#fffeed')+dot(12,y,3.1,'#173e4b')+dot(12.2,y-.35,2.65,'#0b182c')+dot(13,y-1.4,1.15,'white')+dot(11.6,y+1,.58,'#87ddea')
+  s+=dot(6.3,y,.92,'#ff8761')
+ s+=dot(17.4,7.8,.8,'#397637')+dot(17.4,11.6,.8,'#397637')
+ return svg(20,20,s)
 
-def apple_svg():
- return svg(22,22,path('M11 8Q10 1 16 .8L17 3Q13 4 13 8Z','#ffe9a7')+path('M11 6Q3 7 3 1Q10 0 11 6','#a7f158')+
-  path('M11 6C19 2 23 11 18 18Q15 22 11 20Q6 22 3 17C-1 10 3 2 11 6','#e32550')+
-  path('M11 6C17 3 20 9 17 13Q15 17 8 17C0 16 0 3 11 6','#ff5650')+
-  line('M5 12q-.7 -3 3 -4','#fff9c0',2)+dot(6,15,1,'#ffc067'))
+def apple_svg(frame=0):
+ key='orchard'+str(frame)
+ s=ramp(key,'#fff7a2','#ff9a56','#ff3b36','#e31644','#990b41',radial=True,origin='36% 31%')
+ s+=oval(11,19,8,2.7,'#113638')+line('M11 8Q10 2 16 1.5','#ffc66c',2.25)
+ s+=path('M11 6Q4 8 2 1Q9 -1 11 6','#bdfa44')+line('M4 2L10 5','#69ba32',1)
+ s+=path('M11 5.8C20 1 24 12 18 19Q15 22.2 11 20.6Q6 22 3 18C-2 10 3 2 11 5.8Z','url(#'+key+')')
+ s+=line('M3 8Q5 4 10 6Q13 6.3 15 5Q19 5 20 9','#ffbf84',1.1)+line('M5 12Q5 9 8 8.5','#ffffce',1.8)+dot(6,15,1,'#ffca8a')+line('M18.8 14q-1 4 -4 4.5','#ff706d',1.5)
+ s+=star(17,6,[3.1,5.6,3,1.1,.3][frame],'#ffffed')
+ return svg(22,22,s)
 
 def segment(i):
- hues=['#bce854','#98e458','#72db60','#52d976','#3ac88c','#2ac6a7']
- c=hues[min((i-1)//3,len(hues)-1)]
- return svg(20,20,rect(.5,.5,19,19,6,'#197356')+rect(.5,.5,19,16.4,6,c)+rect(3,2,9,2,1,'#e3ff97')+
-    path('M10 6l5 4 -5 4 -5 -4Z','#4fad66' if i<=9 else '#209379'))
+ colors=[('#eeff64','#97eb26','#249a37'),('#ceff43','#5fe82d','#198c40'),('#8bff48','#3ef958','#17884b'),('#72ff8d','#21ed91','#06836b'),('#42ffce','#2bdcbe','#037980')]
+ top,mid,base=colors[min((i-1)//4,4)]
+ k='emerald'+str(i)
+ s=ramp(k,'#fcffa7',top,mid,base,'#124933')
+ s+=rect(.3,.3,19.4,19.7,6,'#0c332b')+rect(.5,.25,19,18.4,6,'url(#'+k+')')
+ s+=path('M1 11L4 4 10 9 16 4 19 11 10 17Z',base)+path('M1 10L4 4 10 10 16 4 19 10 10 15Z',mid)
+ s+=path('M4 4L10 2 16 4 10 10Z',top)+path('M10 11L16 5 14 12 10 15Z',base)+path('M10 10L15 5 14 10 10 13Z',top)
+ s+=line('M2.8 6Q4 1 10 2','#fffdb6',1.5)+dot(13,2.5,.9,'#ffffdb')+line('M5 14L10 17 15 14',base,1)
+ return svg(20,20,s)
 
 def snek(p,api):
  st,head,*bodies,apple=p['targets']
  api.costume(st,1,garden());api.costume(head,0,head_svg());api.costume(apple,0,apple_svg())
- head['rotationStyle']='all around'
+ api.addcostume(head,'Wink',head_svg(True),10,10)
+ for i in range(1,5):api.addcostume(apple,'Glint '+str(i),apple_svg(i),11,11)
+ head['rotationStyle']='all around' 
  for i,t in enumerate(bodies,1):
   api.costume(t,0,segment(i))
   b=Script(t,st,api)
@@ -220,6 +349,9 @@ def snek(p,api):
  a=Script(apple,st,api)
  a.stack(-240,0,a.flag(),a.hide())
  a.stack(100,0,a.start(),a.forever(a.go(a.var('Fruit X'),a.var('Fruit Y')),a.show()))
+ a.stack(530,0,a.start(),a.switch(1),a.until(a.eq(a.var('playing'),0),
+    a.node('control_repeat',TIMES=4,SUBSTACK=a.series(a.wait(.07),a.node('looks_nextcostume'))),
+    a.wait(.65),a.switch(1)))
  a.finish()
  h=Script(head,st,api);v=h.var
  def cell(x,y):return h.plus(h.times(1000,x),y)
@@ -257,6 +389,8 @@ def snek(p,api):
        h.check(h.eq(v('Score'),160),*end(1)),
        h.tone(h.set('Fruit X',x()),'coin'),
        h.until(neg(h.either(ate(),collide(cell(v('Fruit X'),v('Fruit Y'))))),h.set('Fruit X',rand(11)),h.set('Fruit Y',rand(7))))))
+ h.stack(860,0,h.start(),h.switch(1),h.until(h.eq(v('playing'),0),
+   h.wait(2.2),h.switch(2),h.wait(.074),h.switch(1)))
  h.finish()
 
 def panel(p,n,api):

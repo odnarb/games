@@ -328,6 +328,16 @@ def smoke(f,out):
     p.tick(3)
     assert num(p.values()["playing"])==0,"flag should wait for Space"
     assert p.stage["currentCostume"]==0,"title not active"
+    for name in ("Play","Cover illustration"):
+        if name in p.byname:
+            assert p.byname[name]["visible"]
+            alt=Playback(f)
+            alt.fire("flagclicked")
+            alt.tick(3)
+            alt.fire("thisspriteclicked",sprite=name)
+            alt.tick(4)
+            assert alt.values()["playing"]==1 and alt.stage["currentCostume"]==1
+            assert not alt.byname["Play"]["visible"] and not alt.byname["Cover illustration"]["visible"]
     p.key("space")
     p.tick(4)
     assert num(p.values()["playing"])==1,"Space did not activate gameplay"

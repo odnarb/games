@@ -21,6 +21,7 @@ def build(n):
     for i,m in enumerate(p['monitors']):
         m.update(x=8+116*i,y=3)
     hud.setup(n,p)
+    covers.title_sprites(n,p)
     hud.normalize(p)
     p['meta']['agent']='Scratch Classics / Arcade Edition'
     refs=set(c['md5ext'] for t in p['targets'] for c in t['costumes']+t['sounds'])
